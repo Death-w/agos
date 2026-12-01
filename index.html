@@ -1,0 +1,1736 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CBSE Class 10 Board 2027 — Study Dashboard</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'] },
+          colors: {
+            obsidian: '#070b14',
+            panel: '#0f1624',
+            card: '#141d2f',
+            borderdark: '#1f2b42'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #070b14;
+      color: #e2e8f0;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #0b101d; }
+    ::-webkit-scrollbar-thumb { background: #26344f; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #374a6d; }
+
+    /* Print A4 Timetable Styles */
+    #print-sheet { display: none; }
+    @media print {
+      @page { size: A4 portrait; margin: 12mm; }
+      body { background: #ffffff !important; color: #0f172a !important; font-size: 11px; }
+      #app-shell, #toast-container, .modal-overlay { display: none !important; }
+      #print-sheet { display: block !important; }
+      .print-table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+      .print-table th, .print-table td { border: 1px solid #cbd5e1; padding: 5px 7px; text-align: left; vertical-align: top; }
+      .print-table th { background: #f1f5f9; font-weight: 700; }
+      .print-section { page-break-inside: avoid; margin-bottom: 14px; }
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-sky-500/30 selection:text-sky-200">
+  <div id="app-shell" class="max-w-7xl mx-auto px-4 sm:px-6 py-5 space-y-6">
+
+    <!-- HEADER -->
+    <header class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 bg-panel/90 border border-borderdark rounded-2xl p-4 sm:p-5 shadow-xl shadow-black/30">
+      <div>
+        <div class="flex items-center gap-2.5 flex-wrap">
+          <span class="px-2.5 py-0.5 text-xs font-semibold rounded-full bg-sky-500/15 text-sky-300 border border-sky-500/30">CBSE Class 10 • 2026–27</span>
+          <span id="phase-pill" class="px-2.5 py-0.5 text-xs font-semibold rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Phase 0: RT-III Focus</span>
+        </div>
+        <h1 class="text-xl sm:text-2xl font-bold text-white mt-1.5 tracking-tight">Board Exam 2027 Study Command Center</h1>
+        <p class="text-xs sm:text-sm text-slate-400 mt-0.5">4 hrs/school day (5 × 48m) • 6 hrs/Sunday (7 × 50m) • 1-day theory rule for Maths &amp; Physics • 7.5–8 hrs sleep</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2.5">
+        <button id="btn-github-guide" type="button" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-800/90 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
+          <svg class="w-4 h-4 text-sky-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+          GitHub Pages &amp; Backup
+        </button>
+        <button id="btn-print-plan" type="button" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-sky-500 hover:bg-sky-400 text-slate-950 transition shadow-lg shadow-sky-500/20">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+          Print My Plan (A4)
+        </button>
+      </div>
+    </header>
+
+    <!-- TOP ROW: 4 STAT CARDS -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <!-- Card 1: Live Countdown -->
+      <div class="bg-card border border-borderdark rounded-2xl p-4 sm:p-5 relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-24 h-24 bg-sky-500/10 rounded-bl-full pointer-events-none"></div>
+        <p class="text-xs font-medium uppercase tracking-wider text-slate-400">First Board Exam Countdown</p>
+        <div class="mt-2 flex items-baseline gap-2">
+          <span id="stat-countdown-days" class="text-3xl font-extrabold text-white tabular-nums">--</span>
+          <span class="text-sm font-medium text-sky-400">days</span>
+        </div>
+        <p id="stat-countdown-live" class="text-xs text-slate-400 mt-1.5 font-mono">--h --m --s to 17 Feb 2027</p>
+      </div>
+
+      <!-- Card 2: Overall Syllabus Completed -->
+      <div class="bg-card border border-borderdark rounded-2xl p-4 sm:p-5 relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-24 h-24 bg-emerald-500/10 rounded-bl-full pointer-events-none"></div>
+        <p class="text-xs font-medium uppercase tracking-wider text-slate-400">Overall Syllabus Completed</p>
+        <div class="mt-2 flex items-baseline gap-2">
+          <span id="stat-syllabus-pct" class="text-3xl font-extrabold text-white tabular-nums">0%</span>
+          <span id="stat-syllabus-counts" class="text-xs text-emerald-400 font-medium">0 / 0 revised</span>
+        </div>
+        <div class="w-full h-2 bg-slate-800 rounded-full mt-2.5 overflow-hidden">
+          <div id="stat-syllabus-bar" class="h-full bg-gradient-to-r from-emerald-500 to-teal-400 rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Card 3: Next Exam -->
+      <div class="bg-card border border-borderdark rounded-2xl p-4 sm:p-5 relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-24 h-24 bg-amber-500/10 rounded-bl-full pointer-events-none"></div>
+        <p class="text-xs font-medium uppercase tracking-wider text-slate-400">Next Upcoming Exam</p>
+        <p id="stat-next-exam-name" class="text-lg sm:text-xl font-bold text-white mt-2 truncate">--</p>
+        <p id="stat-next-exam-date" class="text-xs text-amber-300 mt-1 font-medium">--</p>
+      </div>
+
+      <!-- Card 4: Current Study Streak -->
+      <div class="bg-card border border-borderdark rounded-2xl p-4 sm:p-5 relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-24 h-24 bg-rose-500/10 rounded-bl-full pointer-events-none"></div>
+        <p class="text-xs font-medium uppercase tracking-wider text-slate-400">Current Study Streak</p>
+        <div class="mt-2 flex items-baseline gap-2">
+          <span id="stat-streak-days" class="text-3xl font-extrabold text-white tabular-nums">0</span>
+          <span class="text-sm font-medium text-rose-400">days</span>
+        </div>
+        <p id="stat-today-blocks" class="text-xs text-slate-400 mt-1.5">0 / 5 blocks done today</p>
+      </div>
+    </section>
+
+    <!-- EXAM TIMELINE STRIP -->
+    <section class="bg-panel border border-borderdark rounded-2xl p-4 sm:p-5">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3.5">
+        <div>
+          <h2 class="text-sm sm:text-base font-bold text-white">Exam Timeline &amp; Gap-Day Strategy</h2>
+          <p class="text-xs text-slate-400">Gap days are locked exclusively to the next exam's subject, with 1 full revision day before every paper.</p>
+        </div>
+        <div class="flex items-center gap-1.5 bg-slate-900/90 p-1 rounded-xl border border-slate-800 self-start">
+          <button id="timeline-tab-board" type="button" class="px-3 py-1 rounded-lg text-xs font-semibold bg-sky-500 text-slate-950 transition">Board Exams (Feb–Mar)</button>
+          <button id="timeline-tab-rt3" type="button" class="px-3 py-1 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition">RT-III School Tests (Dec)</button>
+        </div>
+      </div>
+      <div id="exam-timeline-strip" class="flex items-stretch gap-3 overflow-x-auto pb-2"></div>
+    </section>
+
+    <!-- MAIN SECTION: TODAY'S PLAN + SUBJECT PROGRESS RINGS -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <!-- Left 7 cols: Today's Plan -->
+      <div class="lg:col-span-7 bg-panel border border-borderdark rounded-2xl p-4 sm:p-5 flex flex-col">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-4 border-b border-borderdark">
+          <div>
+            <div class="flex items-center gap-2">
+              <h2 class="text-base sm:text-lg font-bold text-white">Daily Study Plan</h2>
+              <span id="day-type-badge" class="px-2 py-0.5 text-[11px] font-semibold rounded-md bg-slate-800 text-sky-300 border border-slate-700">School Day • 4h</span>
+            </div>
+            <p id="day-focus-subtitle" class="text-xs text-slate-400 mt-0.5">--</p>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button id="btn-prev-day" type="button" class="p-2 rounded-xl bg-card hover:bg-slate-800 border border-borderdark text-slate-300 transition" title="Previous Day">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+            </button>
+            <input id="date-picker" type="date" min="2026-12-02" max="2027-03-08" class="px-2.5 py-1.5 rounded-xl bg-card border border-borderdark text-xs font-medium text-white focus:outline-none focus:border-sky-500" />
+            <button id="btn-next-day" type="button" class="p-2 rounded-xl bg-card hover:bg-slate-800 border border-borderdark text-slate-300 transition" title="Next Day">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            </button>
+            <button id="btn-today" type="button" class="px-2.5 py-1.5 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-500/30 text-xs font-semibold transition">Today</button>
+          </div>
+        </div>
+
+        <!-- Study Blocks List -->
+        <div id="daily-blocks-list" class="mt-4 space-y-2.5 flex-1"></div>
+
+        <!-- Sleep & Break Footer -->
+        <div class="mt-4 pt-3.5 border-t border-borderdark flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
+          <span id="sleep-target-text" class="inline-flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-indigo-400"></span>
+            Sleep Target: 10:15 PM – 6:00 AM (7h 45m)
+          </span>
+          <span id="day-completion-badge" class="font-semibold text-slate-300">0 / 5 completed</span>
+        </div>
+      </div>
+
+      <!-- Right 5 cols: Subject Progress Rings + Weak Topics -->
+      <div class="lg:col-span-5 space-y-6">
+        <!-- Subject Progress Rings -->
+        <div class="bg-panel border border-borderdark rounded-2xl p-4 sm:p-5">
+          <div class="flex items-center justify-between mb-3.5">
+            <h2 class="text-base sm:text-lg font-bold text-white">Subject Progress</h2>
+            <span class="text-xs text-slate-400">Revised / Total Chapters</span>
+          </div>
+          <div id="subject-rings-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-2 xl:grid-cols-3 gap-3"></div>
+        </div>
+
+        <!-- Weak Topics List -->
+        <div class="bg-panel border border-borderdark rounded-2xl p-4 sm:p-5">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h2 class="text-base font-bold text-white flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-rose-500"></span>
+                Weak Topics Watchlist
+              </h2>
+              <p class="text-xs text-slate-400 mt-0.5">Chapters flagged as "Difficult" appear here automatically.</p>
+            </div>
+            <span id="weak-count-badge" class="px-2 py-0.5 rounded-full text-xs font-semibold bg-rose-500/15 text-rose-300 border border-rose-500/30">0</span>
+          </div>
+          <div id="weak-topics-list" class="space-y-2 max-h-64 overflow-y-auto pr-1"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOTTOM SECTION: CHAPTER TRACKER & MOCK TEST TRACKER -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <!-- Chapter Tracker (7 cols) -->
+      <div class="lg:col-span-7 bg-panel border border-borderdark rounded-2xl p-4 sm:p-5 flex flex-col">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-3.5 border-b border-borderdark">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-white">Syllabus &amp; Chapter Tracker</h2>
+            <p class="text-xs text-slate-400">Click status pill to cycle: Not Started → Learning → Revised. Flag difficult chapters.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="filter-subject" class="px-2.5 py-1.5 rounded-xl bg-card border border-borderdark text-xs text-white focus:outline-none focus:border-sky-500">
+              <option value="all">All Subjects</option>
+              <option value="math">Mathematics (041)</option>
+              <option value="science">Science (086)</option>
+              <option value="english">English (184)</option>
+              <option value="hindi">Hindi–A (002)</option>
+              <option value="sst">Social Science (087)</option>
+            </select>
+            <select id="filter-tag" class="px-2.5 py-1.5 rounded-xl bg-card border border-borderdark text-xs text-white focus:outline-none focus:border-sky-500">
+              <option value="all">All Chapters</option>
+              <option value="rt3">RT-III Syllabus Only</option>
+              <option value="non-rt3">Non-RT3 Priority</option>
+              <option value="difficult">Difficult Only</option>
+            </select>
+          </div>
+        </div>
+        <div id="chapter-list" class="mt-3 space-y-2 max-h-[430px] overflow-y-auto pr-1"></div>
+      </div>
+
+      <!-- Mock Test Tracker (5 cols) -->
+      <div class="lg:col-span-5 bg-panel border border-borderdark rounded-2xl p-4 sm:p-5 flex flex-col">
+        <div class="pb-3.5 border-b border-borderdark">
+          <h2 class="text-base sm:text-lg font-bold text-white">Mock Test &amp; Score Tracker</h2>
+          <p class="text-xs text-slate-400">Log RT-III, pre-board, or sample paper scores to track improvement (%).</p>
+        </div>
+
+        <form id="mock-form" class="mt-3.5 grid grid-cols-2 sm:grid-cols-4 gap-2">
+          <select id="mock-subject" required class="col-span-2 px-2.5 py-2 rounded-xl bg-card border border-borderdark text-xs text-white focus:outline-none focus:border-sky-500">
+            <option value="math">Mathematics</option>
+            <option value="science">Science</option>
+            <option value="english">English</option>
+            <option value="hindi">Hindi–A</option>
+            <option value="sst">Social Science</option>
+          </select>
+          <input id="mock-title" type="text" required placeholder="e.g. RT-III / SQP 1" class="col-span-2 px-2.5 py-2 rounded-xl bg-card border border-borderdark text-xs text-white placeholder-slate-500 focus:outline-none focus:border-sky-500" />
+          <input id="mock-date" type="date" required class="col-span-2 px-2.5 py-2 rounded-xl bg-card border border-borderdark text-xs text-white focus:outline-none focus:border-sky-500" />
+          <input id="mock-score" type="number" min="0" step="0.5" required placeholder="Scored" class="px-2.5 py-2 rounded-xl bg-card border border-borderdark text-xs text-white placeholder-slate-500 focus:outline-none focus:border-sky-500" />
+          <input id="mock-max" type="number" min="1" step="1" value="80" required placeholder="Max" class="px-2.5 py-2 rounded-xl bg-card border border-borderdark text-xs text-white placeholder-slate-500 focus:outline-none focus:border-sky-500" />
+          <button type="submit" class="col-span-2 sm:col-span-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold transition">Add Mock Score</button>
+        </form>
+
+        <!-- Line Chart -->
+        <div class="relative h-52 mt-4 bg-card/60 border border-borderdark rounded-xl p-2.5">
+          <canvas id="mock-chart"></canvas>
+          <div id="mock-chart-empty" class="absolute inset-0 flex items-center justify-center text-xs text-slate-500 pointer-events-none">Log a test score above to plot your improvement trend</div>
+        </div>
+
+        <!-- Score History -->
+        <div id="mock-history-list" class="mt-3 space-y-1.5 max-h-40 overflow-y-auto pr-1"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- GITHUB PAGES & BACKUP MODAL -->
+  <div id="github-modal" class="modal-overlay fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="bg-panel border border-borderdark rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-5 sm:p-6 shadow-2xl">
+      <div class="flex items-start justify-between gap-4 pb-3 border-b border-borderdark">
+        <div>
+          <h3 class="text-lg font-bold text-white">Host on GitHub Pages &amp; Persistent Tracking</h3>
+          <p class="text-xs text-slate-400 mt-0.5">Free, private hosting so your son can use this on any phone or laptop.</p>
+        </div>
+        <button id="btn-close-modal" type="button" class="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="mt-4 space-y-4 text-xs sm:text-sm text-slate-300 leading-relaxed">
+        <div class="bg-card border border-borderdark rounded-xl p-4 space-y-2">
+          <h4 class="font-bold text-sky-300">1. How to Host on GitHub Pages (5 Minutes, Free)</h4>
+          <ol class="list-decimal list-inside space-y-1.5 text-slate-300">
+            <li>Save this dashboard HTML file on your computer and rename it to <code class="px-1.5 py-0.5 rounded bg-slate-800 text-sky-300">index.html</code>.</li>
+            <li>Create a free account at <span class="text-white font-medium">github.com</span> and click <span class="text-white font-medium">New repository</span> (name it e.g. <code class="px-1.5 py-0.5 rounded bg-slate-800 text-sky-300">cbse-study-plan</code>, set to Public).</li>
+            <li>Click <span class="text-white font-medium">uploading an existing file</span>, drag <code class="px-1.5 py-0.5 rounded bg-slate-800 text-sky-300">index.html</code>, and click <span class="text-white font-medium">Commit changes</span>.</li>
+            <li>Go to <span class="text-white font-medium">Settings → Pages</span>, under <span class="text-white font-medium">Build and deployment → Branch</span>, select <code class="px-1.5 py-0.5 rounded bg-slate-800 text-sky-300">main</code> / <code class="px-1.5 py-0.5 rounded bg-slate-800 text-sky-300">/ (root)</code>, and click <span class="text-white font-medium">Save</span>.</li>
+            <li>After ~1 minute, your live URL (<code class="px-1.5 py-0.5 rounded bg-slate-800 text-emerald-300">https://yourname.github.io/cbse-study-plan/</code>) will work on any browser or phone!</li>
+          </ol>
+        </div>
+
+        <div class="bg-card border border-borderdark rounded-xl p-4 space-y-2.5">
+          <h4 class="font-bold text-emerald-300">2. Persistent Tracking &amp; Device Sync</h4>
+          <p class="text-slate-300">All checkboxes, chapter statuses, difficult flags, streaks, and mock scores auto-save in your browser's <code class="px-1 py-0.5 rounded bg-slate-800 text-emerald-300">localStorage</code>. Because browser storage is tied to one device, use the backup buttons below whenever switching between laptop and phone:</p>
+          <div class="flex flex-wrap gap-2.5 pt-1">
+            <button id="btn-export-json" type="button" class="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-xs transition">Export Progress (JSON)</button>
+            <label class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 font-semibold text-xs cursor-pointer transition">
+              Import Progress (JSON)
+              <input id="input-import-json" type="file" accept=".json,application/json" class="hidden" />
+            </label>
+            <button id="btn-reset-progress" type="button" class="px-3.5 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30 font-semibold text-xs transition ml-auto">Reset All Data</button>
+          </div>
+          <div id="reset-confirm-box" class="hidden items-center justify-between gap-2 bg-rose-950/50 border border-rose-500/40 rounded-xl p-2.5 mt-2">
+            <span class="text-xs text-rose-200">Clear all saved checkboxes, chapters, and mock scores?</span>
+            <div class="flex gap-2">
+              <button id="btn-confirm-reset" type="button" class="px-2.5 py-1 rounded-lg bg-rose-500 text-white text-xs font-bold">Yes, Reset</button>
+              <button id="btn-cancel-reset" type="button" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-200 text-xs">Cancel</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST CONTAINER -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 space-y-2 pointer-events-none"></div>
+
+  <!-- A4 PRINT SHEET -->
+  <div id="print-sheet"></div>
+
+  <script>
+    // =========================================================================
+    // 1. GROUNDED DATA: SUBJECTS, EXAMS, SYLLABUS (2026-27)
+    // =========================================================================
+    const SUBJECTS = {
+      math: { id: 'math', name: 'Mathematics (041/241)', short: 'Maths', color: '#38bdf8', bg: 'bg-sky-500/15', text: 'text-sky-300', border: 'border-sky-500/30', hex: '#38bdf8' },
+      science: { id: 'science', name: 'Science (086)', short: 'Science', color: '#34d399', bg: 'bg-emerald-500/15', text: 'text-emerald-300', border: 'border-emerald-500/30', hex: '#34d399' },
+      english: { id: 'english', name: 'English L&L (184)', short: 'English', color: '#fbbf24', bg: 'bg-amber-500/15', text: 'text-amber-300', border: 'border-amber-500/30', hex: '#fbbf24' },
+      hindi: { id: 'hindi', name: 'Hindi Course–A (002)', short: 'Hindi–A', color: '#fb7185', bg: 'bg-rose-500/15', text: 'text-rose-300', border: 'border-rose-500/30', hex: '#fb7185' },
+      sst: { id: 'sst', name: 'Social Science (087)', short: 'SST', color: '#f97316', bg: 'bg-orange-500/15', text: 'text-orange-300', border: 'border-orange-500/30', hex: '#f97316' }
+    };
+
+    const BOARD_EXAMS = [
+      { id: 'be-math', subject: 'math', title: 'Mathematics (041/241)', date: '2027-02-17', time: '10:30 AM – 1:30 PM', gapNote: 'First Paper' },
+      { id: 'be-sci', subject: 'science', title: 'Science (086)', date: '2027-02-22', time: '10:30 AM – 1:30 PM', gapNote: '4 gap days (18–21 Feb)' },
+      { id: 'be-eng', subject: 'english', title: 'English L&L (184)', date: '2027-02-26', time: '10:30 AM – 1:30 PM', gapNote: '3 gap days (23–25 Feb)' },
+      { id: 'be-hin', subject: 'hindi', title: 'Hindi Course–A (002)', date: '2027-03-03', time: '10:30 AM – 1:30 PM', gapNote: '4 gap days (27 Feb–2 Mar)' },
+      { id: 'be-sst', subject: 'sst', title: 'Social Science (087)', date: '2027-03-08', time: '10:30 AM – 1:30 PM', gapNote: '4 gap days (4–7 Mar)' }
+    ];
+
+    const RT3_EXAMS = [
+      { id: 'rt3-sci', subject: 'science', title: 'RT-III: Science', date: '2026-12-07', time: 'School Hours', gapNote: 'Refraction, Eye, Carbon, Repro, Heredity' },
+      { id: 'rt3-math', subject: 'math', title: 'RT-III: Maths', date: '2026-12-08', time: 'School Hours', gapNote: 'Trig, Heights, Stats, Surface Area, Prob' },
+      { id: 'rt3-eng', subject: 'english', title: 'RT-III: English', date: '2026-12-09', time: 'School Hours', gapNote: 'FF 9-11, FWF 7,9,10, Narration, Reading' },
+      { id: 'rt3-hin', subject: 'hindi', title: 'RT-III: Hindi–A', date: '2026-12-10', time: 'School Hours', gapNote: 'एक कहानी, नौबतखाने, उत्साह, फसल, अलंकार' },
+      { id: 'rt3-sst', subject: 'sst', title: 'RT-III: Social Sci', date: '2026-12-11', time: 'School Hours', gapNote: 'Print, Minerals, Mfg, Parties, Outcomes, Glob.' },
+      { id: 'rt3-rev', subject: 'math', title: 'Review Test–III', date: '2026-12-12', time: 'School Hours', gapNote: 'Cumulative RT-I, II & III' }
+    ];
+
+    const CHAPTERS = [
+      // MATHS (14)
+      { id: 'm1', subject: 'math', name: 'Ch 1: Real Numbers', rt3: false, calcHeavy: true },
+      { id: 'm2', subject: 'math', name: 'Ch 2: Polynomials', rt3: false, calcHeavy: true },
+      { id: 'm3', subject: 'math', name: 'Ch 3: Pair of Linear Equations in 2 Variables', rt3: false, calcHeavy: true },
+      { id: 'm4', subject: 'math', name: 'Ch 4: Quadratic Equations', rt3: false, calcHeavy: true },
+      { id: 'm5', subject: 'math', name: 'Ch 5: Arithmetic Progressions', rt3: false, calcHeavy: true },
+      { id: 'm6', subject: 'math', name: 'Ch 6: Triangles', rt3: false, calcHeavy: true },
+      { id: 'm7', subject: 'math', name: 'Ch 7: Coordinate Geometry', rt3: false, calcHeavy: true },
+      { id: 'm8', subject: 'math', name: 'Ch 8: Introduction to Trigonometry', rt3: true, calcHeavy: true },
+      { id: 'm9', subject: 'math', name: 'Ch 9: Some Applications of Trigonometry', rt3: true, calcHeavy: true },
+      { id: 'm10', subject: 'math', name: 'Ch 10: Circles', rt3: false, calcHeavy: true },
+      { id: 'm11', subject: 'math', name: 'Ch 11: Areas Related to Circles', rt3: false, calcHeavy: true },
+      { id: 'm12', subject: 'math', name: 'Ch 12: Surface Areas and Volumes', rt3: true, calcHeavy: true },
+      { id: 'm13', subject: 'math', name: 'Ch 13: Statistics', rt3: true, calcHeavy: true },
+      { id: 'm14', subject: 'math', name: 'Ch 14: Probability', rt3: true, calcHeavy: true },
+
+      // SCIENCE (13)
+      { id: 's1', subject: 'science', name: 'Chem 1: Chemical Reactions & Equations', rt3: false, calcHeavy: false },
+      { id: 's2', subject: 'science', name: 'Chem 2: Acids, Bases and Salts', rt3: false, calcHeavy: false },
+      { id: 's3', subject: 'science', name: 'Chem 3: Metals and Non-metals', rt3: false, calcHeavy: false },
+      { id: 's4', subject: 'science', name: 'Chem 4: Carbon and its Compounds', rt3: true, calcHeavy: false },
+      { id: 's5', subject: 'science', name: 'Bio 1: Life Processes', rt3: false, calcHeavy: false },
+      { id: 's6', subject: 'science', name: 'Bio 2: Control and Coordination', rt3: false, calcHeavy: false },
+      { id: 's7', subject: 'science', name: 'Bio 3: How do Organisms Reproduce?', rt3: true, calcHeavy: false },
+      { id: 's8', subject: 'science', name: 'Bio 4: Heredity', rt3: true, calcHeavy: false },
+      { id: 's9', subject: 'science', name: 'Phy 1: Light – Reflection & Refraction', rt3: true, calcHeavy: true },
+      { id: 's10', subject: 'science', name: 'Phy 2: Human Eye & Colourful World', rt3: true, calcHeavy: true },
+      { id: 's11', subject: 'science', name: 'Phy 3: Electricity', rt3: false, calcHeavy: true },
+      { id: 's12', subject: 'science', name: 'Phy 4: Magnetic Effects of Electric Current', rt3: false, calcHeavy: true },
+      { id: 's13', subject: 'science', name: 'Env: Our Environment', rt3: false, calcHeavy: false },
+
+      // ENGLISH 184 (16 modules covering all prose, poems, grammar, writing)
+      { id: 'e1', subject: 'english', name: 'FF Prose 1–3: Letter to God, Mandela, Flying', rt3: false, calcHeavy: false },
+      { id: 'e2', subject: 'english', name: 'FF Prose 4–6: Anne Frank, Glimpses, Mijbil', rt3: false, calcHeavy: false },
+      { id: 'e3', subject: 'english', name: 'FF Prose 7: Madam Rides the Bus', rt3: true, calcHeavy: false },
+      { id: 'e4', subject: 'english', name: 'FF Prose 8: The Sermon at Benares', rt3: true, calcHeavy: false },
+      { id: 'e5', subject: 'english', name: 'FF Prose 9: The Proposal (Play)', rt3: true, calcHeavy: false },
+      { id: 'e6', subject: 'english', name: 'FF Poems 1–4: Dust of Snow, Fire & Ice, Tiger, Wild Animals', rt3: false, calcHeavy: false },
+      { id: 'e7', subject: 'english', name: 'FF Poems 5–7: Ball Poem, Amanda!, The Trees', rt3: false, calcHeavy: false },
+      { id: 'e8', subject: 'english', name: 'FF Poems 8–10: Fog, Custard Dragon, Anne Gregory', rt3: true, calcHeavy: false },
+      { id: 'e9', subject: 'english', name: 'FWF 1–3: Surgery, Thief Story, Midnight Visitor', rt3: false, calcHeavy: false },
+      { id: 'e10', subject: 'english', name: 'FWF 4–6: Question of Trust, Footprints, Scientist', rt3: false, calcHeavy: false },
+      { id: 'e11', subject: 'english', name: 'FWF 7: The Necklace', rt3: true, calcHeavy: false },
+      { id: 'e12', subject: 'english', name: 'FWF 8–9: Bholi & Book That Saved the Earth', rt3: true, calcHeavy: false },
+      { id: 'e13', subject: 'english', name: 'Grammar: Tenses, Modals, Determiners, Concord', rt3: false, calcHeavy: false },
+      { id: 'e14', subject: 'english', name: 'Grammar: Reported Speech (Narration) & Editing', rt3: true, calcHeavy: false },
+      { id: 'e15', subject: 'english', name: 'Writing: Formal Letter & Analytical Paragraph', rt3: false, calcHeavy: false },
+      { id: 'e16', subject: 'english', name: 'Reading: Discursive & Factual Passages', rt3: true, calcHeavy: false },
+
+      // HINDI COURSE A (14 modules)
+      { id: 'h1', subject: 'hindi', name: 'क्षितिज काव्य: सूरदास (पद), तुलसीदास (राम-लक्ष्मण)', rt3: false, calcHeavy: false },
+      { id: 'h2', subject: 'hindi', name: 'क्षितिज काव्य: जयशंकर प्रसाद (आत्मकथ्य), संगतकार', rt3: false, calcHeavy: false },
+      { id: 'h3', subject: 'hindi', name: 'क्षितिज काव्य: निराला (उत्साह, अट नहीं रही है)', rt3: true, calcHeavy: false },
+      { id: 'h4', subject: 'hindi', name: 'क्षितिज काव्य: नागार्जुन (दंतुरित मुस्कान, फसल)', rt3: true, calcHeavy: false },
+      { id: 'h5', subject: 'hindi', name: 'क्षितिज गद्य: नेताजी का चश्मा, बालगोबिन भगत', rt3: false, calcHeavy: false },
+      { id: 'h6', subject: 'hindi', name: 'क्षितिज गद्य: लखनवी अंदाज़, संस्कृति', rt3: false, calcHeavy: false },
+      { id: 'h7', subject: 'hindi', name: 'क्षितिज गद्य: एक कहानी यह भी, नौबतखाने में इबादत', rt3: true, calcHeavy: false },
+      { id: 'h8', subject: 'hindi', name: 'कृतिका: माता का आँचल, साना-साना हाथ जोड़ि, मैं क्यों लिखता हूँ', rt3: false, calcHeavy: false },
+      { id: 'h9', subject: 'hindi', name: 'व्याकरण: वाक्य भेद, वाच्य, पद परिचय', rt3: false, calcHeavy: false },
+      { id: 'h10', subject: 'hindi', name: 'व्याकरण: अलंकार (उपमा, रूपक, उत्प्रेक्षा, अतिशयोक्ति, मानवीकरण)', rt3: true, calcHeavy: false },
+      { id: 'h11', subject: 'hindi', name: 'रचनात्मक लेखन: अनुच्छेद, विज्ञापन, संदेश लेखन', rt3: true, calcHeavy: false },
+      { id: 'h12', subject: 'hindi', name: 'रचनात्मक लेखन: पत्र, स्ववृत्त / ई-मेल व अपठित बोध', rt3: false, calcHeavy: false },
+
+      // SOCIAL SCIENCE (20 chapters)
+      { id: 'sst1', subject: 'sst', name: 'His 1: The Rise of Nationalism in Europe', rt3: false, calcHeavy: false },
+      { id: 'sst2', subject: 'sst', name: 'His 2: Nationalism in India (+ Map)', rt3: false, calcHeavy: false },
+      { id: 'sst3', subject: 'sst', name: 'His 3: Making of a Global World (Subtopics 1–1.3)', rt3: false, calcHeavy: false },
+      { id: 'sst4', subject: 'sst', name: 'His 5: Print Culture and the Modern World', rt3: true, calcHeavy: false },
+      { id: 'sst5', subject: 'sst', name: 'Geo 1: Resources and Development', rt3: false, calcHeavy: false },
+      { id: 'sst6', subject: 'sst', name: 'Geo 2: Forest and Wildlife Resources', rt3: false, calcHeavy: false },
+      { id: 'sst7', subject: 'sst', name: 'Geo 3: Water Resources (+ Dams Map)', rt3: false, calcHeavy: false },
+      { id: 'sst8', subject: 'sst', name: 'Geo 4: Agriculture', rt3: false, calcHeavy: false },
+      { id: 'sst9', subject: 'sst', name: 'Geo 5: Minerals and Energy Resources (+ Map)', rt3: true, calcHeavy: false },
+      { id: 'sst10', subject: 'sst', name: 'Geo 6: Manufacturing Industries (+ Map)', rt3: true, calcHeavy: false },
+      { id: 'sst11', subject: 'sst', name: 'Geo 7: Lifelines of National Economy (Map Only)', rt3: false, calcHeavy: false },
+      { id: 'sst12', subject: 'sst', name: 'Civics 1: Power-sharing', rt3: false, calcHeavy: false },
+      { id: 'sst13', subject: 'sst', name: 'Civics 2: Federalism', rt3: false, calcHeavy: false },
+      { id: 'sst14', subject: 'sst', name: 'Civics 3: Gender, Religion and Caste', rt3: false, calcHeavy: false },
+      { id: 'sst15', subject: 'sst', name: 'Civics 4: Political Parties', rt3: true, calcHeavy: false },
+      { id: 'sst16', subject: 'sst', name: 'Civics 5: Outcomes of Democracy', rt3: true, calcHeavy: false },
+      { id: 'sst17', subject: 'sst', name: 'Eco 1: Development', rt3: false, calcHeavy: false },
+      { id: 'sst18', subject: 'sst', name: 'Eco 2: Sectors of the Indian Economy', rt3: false, calcHeavy: false },
+      { id: 'sst19', subject: 'sst', name: 'Eco 3: Money and Credit', rt3: false, calcHeavy: false },
+      { id: 'sst20', subject: 'sst', name: 'Eco 4: Globalisation & Indian Economy (Selected)', rt3: true, calcHeavy: false }
+    ];
+
+    // =========================================================================
+    // 2. DETERMINISTIC SCHEDULE GENERATOR (02 DEC 2026 – 08 MAR 2027)
+    // =========================================================================
+    const START_DATE = '2026-12-02';
+    const END_DATE = '2027-03-08';
+
+    function parseDate(iso) {
+      const [y, m, d] = iso.split('-').map(Number);
+      return new Date(y, m - 1, d);
+    }
+    function formatISO(dt) {
+      const y = dt.getFullYear();
+      const m = String(dt.getMonth() + 1).padStart(2, '0');
+      const d = String(dt.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+    function formatHuman(iso) {
+      return parseDate(iso).toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+    }
+    function addDays(iso, n) {
+      const dt = parseDate(iso);
+      dt.setDate(dt.getDate() + n);
+      return formatISO(dt);
+    }
+    function diffDays(isoA, isoB) {
+      return Math.round((parseDate(isoB) - parseDate(isoA)) / 86400000);
+    }
+
+    function getTimeSlots(isSunday) {
+      if (isSunday) {
+        return [
+          { time: '08:30 – 09:20 AM', dur: '50m', breakAfter: '10m stretch break' },
+          { time: '09:30 – 10:20 AM', dur: '50m', breakAfter: '15m snack break' },
+          { time: '10:35 – 11:25 AM', dur: '50m', breakAfter: '10m break' },
+          { time: '11:35 – 12:25 PM', dur: '50m', breakAfter: 'Lunch & afternoon rest (until 4:00 PM)' },
+          { time: '04:00 – 04:50 PM', dur: '50m', breakAfter: '15m walk/tea break' },
+          { time: '05:05 – 05:55 PM', dur: '50m', breakAfter: '15m break' },
+          { time: '06:10 – 07:00 PM', dur: '50m', breakAfter: 'Dinner & unwind • Sleep 10:15 PM (8h)' }
+        ];
+      }
+      return [
+        { time: '04:30 – 05:18 PM', dur: '48m', breakAfter: '12m break' },
+        { time: '05:30 – 06:18 PM', dur: '48m', breakAfter: '27m snack & fresh air' },
+        { time: '06:45 – 07:33 PM', dur: '48m', breakAfter: '42m dinner & family break' },
+        { time: '08:15 – 09:03 PM', dur: '48m', breakAfter: '12m break' },
+        { time: '09:15 – 10:03 PM', dur: '48m', breakAfter: 'Sleep 10:15 PM – 6:00 AM (7h 45m)' }
+      ];
+    }
+
+    // Build curated phase-aware blocks for any date
+    function getPlanForDate(iso) {
+      const dt = parseDate(iso);
+      const dow = dt.getDay(); // 0 = Sun, 6 = Sat
+      const isSunday = dow === 0;
+      const isSaturday = dow === 6;
+      const slots = getTimeSlots(isSunday);
+
+      // Phase 0: RT-III (Dec 2 - Dec 12)
+      const rt3Plans = {
+        '2026-12-02': {
+          phase: 'Phase 0: RT-III Priority',
+          subtitle: 'Focus: Science RT-III (Physics/Chemistry) & Maths Trigonometry',
+          tasks: [
+            { subject: 'science', title: 'Physics: Refraction of Light (1-Day Theory + Formulas)', tag: '1-Day Theory' },
+            { subject: 'science', title: 'Physics: Refraction Ray Diagrams & Lens Numericals', tag: 'Practice' },
+            { subject: 'science', title: 'Chemistry: Carbon & its Compounds — Functional Groups', tag: 'RT-III' },
+            { subject: 'math', title: 'Maths: Intro to Trigonometry (1-Day Formula Sheet)', tag: '1-Day Theory' },
+            { subject: 'math', title: 'Maths: Trigonometry Identities Proof Practice', tag: 'Practice' }
+          ]
+        },
+        '2026-12-03': {
+          phase: 'Phase 0: RT-III Priority',
+          subtitle: 'Focus: Science RT-III (Human Eye, Carbon, Bio) + Maths Heights',
+          tasks: [
+            { subject: 'science', title: 'Physics: Human Eye & Colourful World (1-Day Theory + Defects)', tag: '1-Day Theory' },
+            { subject: 'science', title: 'Chemistry: Carbon — Reactions, Ethanol, Ethanoic Acid, Soaps', tag: 'RT-III' },
+            { subject: 'science', title: 'Biology: How do Organisms Reproduce? (Asexual & Sexual)', tag: 'RT-III' },
+            { subject: 'math', title: 'Maths: Applications of Trigonometry (Heights & Distances)', tag: 'Practice' },
+            { subject: 'english', title: 'English: Madam Rides the Bus & Sermon at Benares', tag: 'RT-III' }
+          ]
+        },
+        '2026-12-04': {
+          phase: 'Phase 0: RT-III Priority',
+          subtitle: 'Focus: Science Heredity, Maths Surface Areas & SST Print Culture',
+          tasks: [
+            { subject: 'science', title: 'Biology: Heredity — Mendel Crosses & Sex Determination', tag: 'RT-III' },
+            { subject: 'science', title: 'Science: Light Refraction & Human Eye Numericals Practice', tag: 'Practice' },
+            { subject: 'math', title: 'Maths: Surface Areas & Volumes (1-Day Formulas + Practice)', tag: '1-Day Theory' },
+            { subject: 'sst', title: 'SST History: Print Culture and the Modern World', tag: 'RT-III' },
+            { subject: 'hindi', title: 'हिंदी: एक कहानी यह भी व नौबतखाने में इबादत', tag: 'RT-III' }
+          ]
+        },
+        '2026-12-05': {
+          phase: 'Phase 0: RT-III Priority',
+          subtitle: 'Saturday Catch-Up • Science RT-III Deep Prep + Maths Statistics',
+          tasks: [
+            { subject: 'science', title: 'Physics: Refraction & Human Eye — Numericals & PYQs', tag: 'Practice' },
+            { subject: 'science', title: 'Chemistry: Carbon & its Compounds — Nomenclature & Reactions', tag: 'RT-III' },
+            { subject: 'science', title: 'Biology: Reproduction + Heredity Diagrams & Key Terms', tag: 'RT-III' },
+            { subject: 'math', title: 'Maths: Statistics (Mean, Median, Mode) Practice', tag: 'Practice' },
+            { subject: 'science', title: 'Catch-Up Buffer: Science RT-III Weak Topics', tag: 'Catch-Up' }
+          ]
+        },
+        '2026-12-06': {
+          phase: 'Phase 0: RT-III Priority',
+          subtitle: 'Sunday (6h) — Full Revision Day for Science RT-III + Maths RT-III Prep',
+          tasks: [
+            { subject: 'science', title: 'Physics: Refraction + Human Eye Complete Revision & Numericals', tag: 'Full Revision' },
+            { subject: 'science', title: 'Chemistry: Carbon & its Compounds Full NCERT + Exemplar', tag: 'Full Revision' },
+            { subject: 'science', title: 'Biology: Reproduction & Heredity Complete Revision', tag: 'Full Revision' },
+            { subject: 'science', title: 'Science: Timed RT-III Mock Test (Light, Carbon, Bio)', tag: 'Mock' },
+            { subject: 'math', title: 'Maths: Statistics (Mean, Median, Mode) Practice', tag: 'Practice' },
+            { subject: 'math', title: 'Maths: Probability & Heights/Distances Mixed Drill', tag: 'Practice' },
+            { subject: 'math', title: 'Catch-Up Buffer: Weak Topics in Science/Maths RT-III', tag: 'Buffer' }
+          ]
+        },
+        '2026-12-07': {
+          phase: 'Phase 0: RT-III Priority',
+          subtitle: 'Science RT-III Today • Evening: Full Revision for Maths RT-III Tomorrow',
+          tasks: [
+            { subject: 'math', title: 'Maths: Intro to Trigonometry — Prove-That Identities Drill', tag: 'Full Revision' },
+            { subject: 'math', title: 'Maths: Applications of Trigonometry (Heights & Distances)', tag: 'Full Revision' },
+            { subject: 'math', title: 'Maths: Surface Areas & Volumes (Combination of Solids)', tag: 'Full Revision' },
+            { subject: 'math', title: 'Maths: Statistics & Probability NCERT + PYQs', tag: 'Full Revision' },
+            { subject: 'english', title: 'English: Quick Read — Madam Rides the Bus & Sermon at Benares', tag: 'Preview' }
+          ]
+        },
+        '2026-12-08': {
+          phase: 'Phase 0: RT-III Priority',
+          subtitle: 'Maths RT-III Today • Evening: Full Revision for English RT-III Tomorrow',
+          tasks: [
+            { subject: 'english', title: 'English: First Flight Ch 9–11 (Madam Rides, Sermon, Proposal)', tag: 'Full Revision' },
+            { subject: 'english', title: 'English: Footprints 7, 9, 10 (Necklace, Bholi, Book Saved Earth)', tag: 'Full Revision' },
+            { subject: 'english', title: 'English: Poems (Fog, Custard the Dragon, For Anne Gregory)', tag: 'Full Revision' },
+            { subject: 'english', title: 'English: Grammar — Narration & Transformation Exercises', tag: 'Practice' },
+            { subject: 'english', title: 'English: Factual Unseen Passage Practice', tag: 'Practice' }
+          ]
+        },
+        '2026-12-09': {
+          phase: 'Phase 0: RT-III Priority',
+          subtitle: 'English RT-III Today • Evening: Full Revision for Hindi RT-III Tomorrow',
+          tasks: [
+            { subject: 'hindi', title: 'हिंदी: एक कहानी यह भी, नौबतखाने में इबादत (पाठ व प्रश्न)', tag: 'Full Revision' },
+            { id: 'h2', subject: 'hindi', title: 'हिंदी कविता: उत्साह, अट नहीं रही है, यह दंतुरित मुस्कान, फसल', tag: 'Full Revision' },
+            { subject: 'hindi', title: 'हिंदी व्याकरण: अलंकार व अपठित पद्यांश अभ्यास', tag: 'Practice' },
+            { subject: 'hindi', title: 'लेखन कार्य: अनुच्छेद, विज्ञापन एवं संदेश लेखन प्रारूप', tag: 'Full Revision' },
+            { subject: 'sst', title: 'SST Preview: Print Culture & Modern World Key Dates', tag: 'Preview' }
+          ]
+        },
+        '2026-12-10': {
+          phase: 'Phase 0: RT-III Priority',
+          subtitle: 'Hindi RT-III Today • Evening: Full Revision for Social Science RT-III Tomorrow',
+          tasks: [
+            { subject: 'sst', title: 'History: Print Culture and the Modern World', tag: 'Full Revision' },
+            { subject: 'sst', title: 'Geography: Minerals & Energy Resources (+ Map Skill)', tag: 'Full Revision' },
+            { subject: 'sst', title: 'Geography: Manufacturing Industries (+ Map Skill)', tag: 'Full Revision' },
+            { subject: 'sst', title: 'Civics: Political Parties & Outcomes of Democracy', tag: 'Full Revision' },
+            { subject: 'sst', title: 'Economics: Globalisation and the Indian Economy', tag: 'Full Revision' }
+          ]
+        },
+        '2026-12-11': {
+          phase: 'Phase 0: RT-III Priority',
+          subtitle: 'SST RT-III Today • Evening: Review Test–III (RT-I, II, III Cumulative)',
+          tasks: [
+            { subject: 'math', title: 'Review Test–III: Maths RT-I, II, III Formula & Mistake Recap', tag: 'Review' },
+            { subject: 'science', title: 'Review Test–III: Science RT-I, II, III Key Diagrams & Equations', tag: 'Review' },
+            { subject: 'sst', title: 'Review Test–III: SST RT-I, II, III Dates & Map Points', tag: 'Review' },
+            { subject: 'english', title: 'Review Test–III: English & Hindi Grammar Quick Recap', tag: 'Review' },
+            { subject: 'hindi', title: 'Review Test–III: Hindi Grammar (अलंकार) & Writing Formats', tag: 'Review' }
+          ]
+        },
+        '2026-12-12': {
+          phase: 'Phase 0: RT-III Concludes',
+          subtitle: 'Review Test–III Today! Lighter Evening & Reset for Full Board Revision',
+          tasks: [
+            { subject: 'math', title: 'Lighter Catch-Up: Mark RT-III Weak Chapters in Tracker', tag: 'Catch-Up' },
+            { subject: 'science', title: 'Lighter Catch-Up: Organize Science Formula & Reaction Sheets', tag: 'Catch-Up' },
+            { subject: 'english', title: 'Light Reading: First Flight Ch 1–3 Quick Skim', tag: 'Light' },
+            { subject: 'sst', title: 'Map Setup: Keep India Political Maps Ready for Phase 1', tag: 'Setup' },
+            { subject: 'hindi', title: 'Relax & Reset: Plan Phase 1 (Starts Tomorrow!)', tag: 'Reset' }
+          ]
+        }
+      };
+
+      if (rt3Plans[iso]) {
+        return { ...rt3Plans[iso], isSunday, isSaturday, slots };
+      }
+
+      // Phase 4: Board Exams & Exclusive Gap Days (Feb 17 – Mar 8, 2027)
+      const boardDayPlans = {
+        '2027-02-16': {
+          phase: 'Phase 3: Final Revision Day',
+          subtitle: '1 FULL REVISION DAY BEFORE MATHEMATICS BOARD EXAM',
+          tasks: [
+            { subject: 'math', title: 'Algebra & Number Systems: All Formulas, Discriminant, AP & Roots', tag: 'Full Revision' },
+            { subject: 'math', title: 'Geometry & Coord. Geo: BPT, Tangent Theorems, Distance/Section', tag: 'Full Revision' },
+            { subject: 'math', title: 'Trigonometry & Mensuration: Identities, Heights, SA & Volumes', tag: 'Full Revision' },
+            { subject: 'math', title: 'Statistics & Probability + Top 20 Competency MCQs', tag: 'Full Revision' },
+            { subject: 'math', title: 'Light Formula Scan & Early Sleep (No Heavy Solving Tonight)', tag: 'Exam Ready' }
+          ]
+        },
+        '2027-02-17': {
+          phase: 'Board Exam Day 1',
+          subtitle: 'MATHEMATICS BOARD EXAM (10:30 AM – 1:30 PM) • Evening: Science Prep Begins',
+          tasks: [
+            { subject: 'math', title: 'BOARD EXAM: Mathematics (10:30 AM – 1:30 PM)', tag: 'Exam Day' },
+            { subject: 'science', title: 'Science Gap Prep: Chemistry Ch 1–2 Quick Reactions Recap', tag: 'Gap Day' },
+            { subject: 'science', title: 'Science Gap Prep: Chemistry Ch 3–4 Metals & Carbon Recap', tag: 'Gap Day' },
+            { subject: 'science', title: 'Science Gap Prep: Chemistry Equation Balancing Drill', tag: 'Practice' },
+            { subject: 'science', title: 'Light Review & Early Rest', tag: 'Rest' }
+          ]
+        },
+        '2027-02-18': {
+          phase: 'Gap Days: Science Only',
+          subtitle: 'Gap Day 1/4 for Science (086) — Chemistry Mastery',
+          tasks: [
+            { subject: 'science', title: 'Chem 1 & 2: Chemical Reactions, Acids, Bases & Salts (pH, POP, Soda)', tag: 'Gap Day' },
+            { subject: 'science', title: 'Chem 3: Metals & Non-metals (Reactivity, Metallurgy, Ionic)', tag: 'Gap Day' },
+            { subject: 'science', title: 'Chem 4: Carbon & its Compounds (Nomenclature, Reactions, Soaps)', tag: 'Gap Day' },
+            { subject: 'science', title: 'Chemistry: Assertion-Reason & Competency Case Questions', tag: 'Practice' },
+            { subject: 'science', title: 'Chemistry: Write & Revise All 25 Key Equations', tag: 'Recall' }
+          ]
+        },
+        '2027-02-19': {
+          phase: 'Gap Days: Science Only',
+          subtitle: 'Gap Day 2/4 for Science (086) — Biology Mastery',
+          tasks: [
+            { subject: 'science', title: 'Bio 1: Life Processes (Nutrition, Respiration, Heart, Nephron)', tag: 'Gap Day' },
+            { subject: 'science', title: 'Bio 2: Control & Coordination (Brain, Reflex Arc, Hormones)', tag: 'Gap Day' },
+            { subject: 'science', title: 'Bio 3 & 4: Reproduction & Heredity (Mendel Crosses, Contraception)', tag: 'Gap Day' },
+            { subject: 'science', title: 'Env: Our Environment (Food Chains, 10% Law, Ozone) + Bio Diagrams', tag: 'Gap Day' },
+            { subject: 'science', title: 'Biology: PYQ Short & Long Answer Practice', tag: 'Practice' }
+          ]
+        },
+        '2027-02-20': {
+          phase: 'Gap Days: Science Only',
+          subtitle: 'Gap Day 3/4 for Science (086) — Physics Numericals & Diagrams (Saturday)',
+          tasks: [
+            { subject: 'science', title: 'Phy 1: Light Mirror/Lens Formula Numericals & Ray Diagrams', tag: 'Practice' },
+            { subject: 'science', title: 'Phy 2: Human Eye Defects, Prism Dispersion & Scattering', tag: 'Gap Day' },
+            { subject: 'science', title: 'Phy 3: Electricity — Ohm’s Law, Series/Parallel, Power Numericals', tag: 'Practice' },
+            { subject: 'science', title: 'Phy 4: Magnetic Effects — Solenoid, Fleming Left Hand, Domestic Circuit', tag: 'Gap Day' },
+            { subject: 'science', title: 'Catch-Up: Weak Physics/Chem/Bio Topics Buffer', tag: 'Catch-Up' }
+          ]
+        },
+        '2027-02-21': {
+          phase: 'Gap Days: Final Revision Day',
+          subtitle: 'Sunday (6h) — 1 FULL REVISION DAY BEFORE SCIENCE BOARD EXAM',
+          tasks: [
+            { subject: 'science', title: 'Full Revision: Chemistry All 4 Chapters + Equations', tag: 'Full Revision' },
+            { subject: 'science', title: 'Full Revision: Biology All 4 Chapters + Our Environment', tag: 'Full Revision' },
+            { subject: 'science', title: 'Full Revision: Physics Light + Human Eye Ray Diagrams', tag: 'Full Revision' },
+            { subject: 'science', title: 'Full Revision: Physics Electricity + Magnetism Numericals', tag: 'Full Revision' },
+            { subject: 'science', title: 'Timed 3-Hr CBSE Science Sample Paper (Full Mock)', tag: 'Mock' },
+            { subject: 'science', title: 'Mock Error Analysis & Diagram Check', tag: 'Review' },
+            { subject: 'science', title: 'Final Formula/Equation Flashcards & Early Sleep', tag: 'Exam Ready' }
+          ]
+        },
+        '2027-02-22': {
+          phase: 'Board Exam Day 2',
+          subtitle: 'SCIENCE BOARD EXAM (10:30 AM – 1:30 PM) • Evening: English Prep Begins',
+          tasks: [
+            { subject: 'science', title: 'BOARD EXAM: Science (10:30 AM – 1:30 PM)', tag: 'Exam Day' },
+            { subject: 'english', title: 'English Gap Prep: First Flight Prose Ch 1–4 Key Themes', tag: 'Gap Day' },
+            { subject: 'english', title: 'English Gap Prep: First Flight Prose Ch 5–9 Key Themes', tag: 'Gap Day' },
+            { subject: 'english', title: 'English Gap Prep: Unseen Discursive Passage Practice', tag: 'Practice' },
+            { subject: 'english', title: 'Light Poetry Skim & Early Rest', tag: 'Rest' }
+          ]
+        },
+        '2027-02-23': {
+          phase: 'Gap Days: English Only',
+          subtitle: 'Gap Day 1/3 for English L&L (184) — First Flight Prose & Poems',
+          tasks: [
+            { subject: 'english', title: 'First Flight Prose (All 9 Chapters): Character Sketches & Value Points', tag: 'Gap Day' },
+            { subject: 'english', title: 'First Flight Poems (1–5): Poetic Devices & Central Ideas', tag: 'Gap Day' },
+            { subject: 'english', title: 'First Flight Poems (6–10): Poetic Devices & Extract Practice', tag: 'Gap Day' },
+            { subject: 'english', title: 'Grammar: Tenses, Modals, Determiners & Subject-Verb Concord', tag: 'Practice' },
+            { subject: 'english', title: 'Writing: Formal Letter Format & 2 Practice Prompts', tag: 'Practice' }
+          ]
+        },
+        '2027-02-24': {
+          phase: 'Gap Days: English Only',
+          subtitle: 'Gap Day 2/3 for English L&L (184) — Footprints, Writing & Timed Mock',
+          tasks: [
+            { subject: 'english', title: 'Footprints Without Feet (1–5): Plot & Theme Recall', tag: 'Gap Day' },
+            { subject: 'english', title: 'Footprints Without Feet (6–9): Character & Extrapolative Qs', tag: 'Gap Day' },
+            { subject: 'english', title: 'Writing: Analytical Paragraph (Charts/Data) + Grammar Narration', tag: 'Practice' },
+            { subject: 'english', title: 'Timed 3-Hr CBSE English L&L Sample Paper (80 Marks)', tag: 'Mock' },
+            { subject: 'english', title: 'Mock Review: Check Word Limits & Presentation', tag: 'Review' }
+          ]
+        },
+        '2027-02-25': {
+          phase: 'Gap Day: English Final Revision',
+          subtitle: '1 FULL REVISION DAY BEFORE ENGLISH (184) BOARD EXAM',
+          tasks: [
+            { subject: 'english', title: 'Full Revision: First Flight All 10 Poems (Poetic Devices & Extracts)', tag: 'Full Revision' },
+            { subject: 'english', title: 'Full Revision: Footprints Without Feet All 9 Chapters', tag: 'Full Revision' },
+            { subject: 'english', title: 'Grammar Drill: Tenses, Modals, Determiners, Concord, Narration', tag: 'Practice' },
+            { subject: 'english', title: 'Reading + Writing: 2 Unseen Passages + 2 Formal/Analytical Writing', tag: 'Practice' },
+            { subject: 'english', title: 'Literature Long-Answer Key Quotes & Character Sketches', tag: 'Exam Ready' }
+          ]
+        },
+        '2027-02-26': {
+          phase: 'Board Exam Day 4',
+          subtitle: 'ENGLISH BOARD EXAM (10:30 AM – 1:30 PM) • Evening: Hindi–A Prep',
+          tasks: [
+            { subject: 'english', title: 'BOARD EXAM: English L&L (10:30 AM – 1:30 PM)', tag: 'Exam Day' },
+            { subject: 'hindi', title: 'हिंदी: क्षितिज काव्य खंड (सूरदास, तुलसीदास, आत्मकथ्य)', tag: 'Gap Day' },
+            { subject: 'hindi', title: 'हिंदी: क्षितिज काव्य खंड (निराला, नागार्जुन, संगतकार)', tag: 'Gap Day' },
+            { subject: 'hindi', title: 'हिंदी व्याकरण: वाक्य भेद एवं वाच्य नियम', tag: 'Gap Day' },
+            { subject: 'hindi', title: 'हल्का दोहराव व विश्राम', tag: 'Rest' }
+          ]
+        },
+        '2027-02-27': {
+          phase: 'Gap Days: Hindi–A Only',
+          subtitle: 'Gap Day 1/4 for Hindi Course–A (002) (Saturday)',
+          tasks: [
+            { subject: 'hindi', title: 'क्षितिज गद्य: नेताजी का चश्मा, बालगोबिन भगत, लखनवी अंदाज़', tag: 'Gap Day' },
+            { subject: 'hindi', title: 'क्षितिज गद्य: एक कहानी यह भी, नौबतखाने में इबादत, संस्कृति', tag: 'Gap Day' },
+            { subject: 'hindi', title: 'कृतिका भाग-2: माता का आँचल, साना-साना हाथ जोड़ि, मैं क्यों लिखता हूँ', tag: 'Gap Day' },
+            { subject: 'hindi', title: 'व्याकरण: पद परिचय एवं अलंकार अभ्यास (16 अंक)', tag: 'Practice' },
+            { subject: 'hindi', title: 'अपठित गद्यांश व काव्यांश अभ्यास (14 अंक)', tag: 'Catch-Up' }
+          ]
+        },
+        '2027-02-28': {
+          phase: 'Gap Days: Hindi–A Only',
+          subtitle: 'Sunday (6h) — Gap Day 2/4 for Hindi Course–A (002)',
+          tasks: [
+            { subject: 'hindi', title: 'रचनात्मक लेखन: अनुच्छेद (120 शब्द) व पत्र लेखन (100 शब्द)', tag: 'Practice' },
+            { subject: 'hindi', title: 'रचनात्मक लेखन: स्ववृत्त / ई-मेल व विज्ञापन / संदेश लेखन', tag: 'Practice' },
+            { subject: 'hindi', title: 'क्षितिज काव्य खंड: सभी 6 कवियों के भावार्थ व प्रश्नोत्तर', tag: 'Gap Day' },
+            { subject: 'hindi', title: 'क्षितिज गद्य व कृतिका: दीर्घ उत्तरीय प्रश्न अभ्यास', tag: 'Gap Day' },
+            { subject: 'hindi', title: 'CBSE Hindi–A Sample Paper (3-Hr Timed Mock)', tag: 'Mock' },
+            { subject: 'hindi', title: 'Mock Error Check: वर्तनी (Spelling) व प्रारूप सुधार', tag: 'Review' },
+            { subject: 'hindi', title: 'व्याकरण 20 MCQ त्वरित अभ्यास', tag: 'Practice' }
+          ]
+        },
+        '2027-03-01': {
+          phase: 'Gap Days: Hindi–A Only',
+          subtitle: 'Gap Day 3/4 for Hindi Course–A (002)',
+          tasks: [
+            { subject: 'hindi', title: 'कठिन काव्य पाठ: तुलसीदास व नागार्जुन पुनः दोहराव', tag: 'Gap Day' },
+            { subject: 'hindi', title: 'कृतिका: तीनों पाठों के मुख्य पात्र व केंद्रीय भाव', tag: 'Gap Day' },
+            { subject: 'hindi', title: 'व्याकरण: वाक्य परिवर्तन, वाच्य व अलंकार मिक्स टेस्ट', tag: 'Practice' },
+            { subject: 'hindi', title: 'लेखन प्रारूप: ई-मेल, स्ववृत्त, संदेश व विज्ञापन एक-एक नमूना', tag: 'Practice' },
+            { subject: 'hindi', title: 'पिछले वर्ष के प्रश्न पत्र (PYQs) हल करना', tag: 'Practice' }
+          ]
+        },
+        '2027-03-02': {
+          phase: 'Gap Days: Final Revision Day',
+          subtitle: '1 FULL REVISION DAY BEFORE HINDI COURSE–A BOARD EXAM',
+          tasks: [
+            { subject: 'hindi', title: 'Full Revision: क्षितिज काव्य + गद्य सभी पाठ सार व लेखक नाम', tag: 'Full Revision' },
+            { subject: 'hindi', title: 'Full Revision: कृतिका भाग-2 सभी 3 पाठ', tag: 'Full Revision' },
+            { subject: 'hindi', title: 'Full Revision: व्यावहारिक व्याकरण (16 अंक) सभी नियम', tag: 'Full Revision' },
+            { subject: 'hindi', title: 'Full Revision: रचनात्मक लेखन (20 अंक) सभी प्रारूप व शब्द-सीमा', tag: 'Full Revision' },
+            { subject: 'hindi', title: 'अंतिम दोहराव व समय पर विश्राम', tag: 'Exam Ready' }
+          ]
+        },
+        '2027-03-03': {
+          phase: 'Board Exam Day 5',
+          subtitle: 'HINDI COURSE–A BOARD EXAM (10:30 AM – 1:30 PM) • Evening: SST Prep',
+          tasks: [
+            { subject: 'hindi', title: 'BOARD EXAM: Hindi Course–A (10:30 AM – 1:30 PM)', tag: 'Exam Day' },
+            { subject: 'sst', title: 'History: Rise of Nationalism in Europe (Key Revolutions & Unification)', tag: 'Gap Day' },
+            { subject: 'sst', title: 'History: Nationalism in India (NCM, CDM & Congress Sessions)', tag: 'Gap Day' },
+            { subject: 'sst', title: 'History: Making of Global World (1–1.3) & Print Culture', tag: 'Gap Day' },
+            { subject: 'sst', title: 'SST History Timeline Recap', tag: 'Recall' }
+          ]
+        },
+        '2027-03-04': {
+          phase: 'Gap Days: Social Science Only',
+          subtitle: 'Gap Day 1/4 for Social Science (087) — Political Science & Economics',
+          tasks: [
+            { subject: 'sst', title: 'Civics 1–3: Power-sharing, Federalism, Gender-Religion-Caste', tag: 'Gap Day' },
+            { subject: 'sst', title: 'Civics 4–5: Political Parties & Outcomes of Democracy', tag: 'Gap Day' },
+            { subject: 'sst', title: 'Eco 1–2: Development & Sectors of the Indian Economy', tag: 'Gap Day' },
+            { subject: 'sst', title: 'Eco 3–4: Money & Credit + Globalisation (Selected Topics)', tag: 'Gap Day' },
+            { subject: 'sst', title: 'Civics & Eco: 20 Competency MCQs & Assertion-Reason', tag: 'Practice' }
+          ]
+        },
+        '2027-03-05': {
+          phase: 'Gap Days: Social Science Only',
+          subtitle: 'Gap Day 2/4 for Social Science (087) — Geography & Map Work (5 Marks)',
+          tasks: [
+            { subject: 'sst', title: 'Geo 1–3: Resources, Forest & Wildlife, Water Resources (+ Dams Map)', tag: 'Gap Day' },
+            { subject: 'sst', title: 'Geo 4: Agriculture (Cropping Seasons, Major Crops & States)', tag: 'Gap Day' },
+            { subject: 'sst', title: 'Geo 5–6: Minerals & Energy + Manufacturing Industries', tag: 'Gap Day' },
+            { subject: 'sst', title: 'MAP PRACTICE (5 Marks): History + Dams, Mines, Plants, Ports, Airports', tag: 'Map Skill' },
+            { subject: 'sst', title: 'Geography Case-Study Questions Practice', tag: 'Practice' }
+          ]
+        },
+        '2027-03-06': {
+          phase: 'Gap Days: Social Science Only',
+          subtitle: 'Gap Day 3/4 for Social Science (087) (Saturday) — Full Mock & Weak Chapters',
+          tasks: [
+            { subject: 'sst', title: 'Timed 3-Hr CBSE Social Science Sample Paper (80 Marks)', tag: 'Mock' },
+            { subject: 'sst', title: 'Mock Review: Fix 3-Mark & 5-Mark Point-Wise Answer Structure', tag: 'Review' },
+            { subject: 'sst', title: 'Catch-Up: Weak Chapters from History / Geo / Civics / Eco', tag: 'Catch-Up' },
+            { subject: 'sst', title: 'Map Drill #2: Blank India Map Rapid Labeling', tag: 'Map Skill' },
+            { subject: 'sst', title: 'PYQ 5-Mark Long Answers Bullet-Point Revision', tag: 'Practice' }
+          ]
+        },
+        '2027-03-07': {
+          phase: 'Gap Days: Final Revision Day',
+          subtitle: 'Sunday (6h) — 1 FULL REVISION DAY BEFORE FINAL SST BOARD EXAM',
+          tasks: [
+            { subject: 'sst', title: 'Full Revision: History (Europe, India, Global World, Print Culture)', tag: 'Full Revision' },
+            { subject: 'sst', title: 'Full Revision: Geography All 6 Chapters + Lifelines Map', tag: 'Full Revision' },
+            { subject: 'sst', title: 'Full Revision: Political Science All 5 Chapters', tag: 'Full Revision' },
+            { subject: 'sst', title: 'Full Revision: Economics All 4 Chapters', tag: 'Full Revision' },
+            { subject: 'sst', title: 'Final 5-Mark Map Pointing Check (History + Geography)', tag: 'Map Skill' },
+            { subject: 'sst', title: 'Top 40 1-Mark MCQs & Dates Quick Scan', tag: 'Quick Recall' },
+            { subject: 'sst', title: 'Pack Admit Card & Stationery • Early Sleep!', tag: 'Exam Ready' }
+          ]
+        },
+        '2027-03-08': {
+          phase: 'Final Board Exam Day!',
+          subtitle: 'SOCIAL SCIENCE BOARD EXAM (10:30 AM – 1:30 PM) — Final Paper!',
+          tasks: [
+            { subject: 'sst', title: 'FINAL BOARD EXAM: Social Science (10:30 AM – 1:30 PM)', tag: 'Exam Day' },
+            { subject: 'sst', title: 'Morning Quick Look: 5-Mark Map Points Only (Before Leaving)', tag: 'Quick Recall' },
+            { subject: 'math', title: 'All Board Exams Complete! Celebrate & Rest Well!', tag: 'Complete' }
+          ]
+        }
+      };
+
+      if (boardDayPlans[iso]) {
+        return { ...boardDayPlans[iso], isSunday, isSaturday, slots };
+      }
+
+      // Phase 1 (Dec 13 – Jan 15), Phase 2 (Jan 16 – Feb 4), Phase 3 (Feb 5 – Feb 15)
+      const dayIndex = diffDays('2026-12-13', iso);
+
+      // Non-RT3 first, then lighter RT3 brush-up
+      const mathNonRT3 = CHAPTERS.filter(c => c.subject === 'math' && !c.rt3);
+      const mathRT3 = CHAPTERS.filter(c => c.subject === 'math' && c.rt3);
+      const mathSeq = [...mathNonRT3, ...mathRT3];
+
+      const sciNonRT3 = CHAPTERS.filter(c => c.subject === 'science' && !c.rt3);
+      const sciRT3 = CHAPTERS.filter(c => c.subject === 'science' && c.rt3);
+      const sciSeq = [...sciNonRT3, ...sciRT3];
+
+      const sstNonRT3 = CHAPTERS.filter(c => c.subject === 'sst' && !c.rt3);
+      const sstRT3 = CHAPTERS.filter(c => c.subject === 'sst' && c.rt3);
+      const sstSeq = [...sstNonRT3, ...sstRT3];
+
+      const engNonRT3 = CHAPTERS.filter(c => c.subject === 'english' && !c.rt3);
+      const engRT3 = CHAPTERS.filter(c => c.subject === 'english' && c.rt3);
+      const engSeq = [...engNonRT3, ...engRT3];
+
+      const hinNonRT3 = CHAPTERS.filter(c => c.subject === 'hindi' && !c.rt3);
+      const hinRT3 = CHAPTERS.filter(c => c.subject === 'hindi' && c.rt3);
+      const hinSeq = [...hinNonRT3, ...hinRT3];
+
+      if (iso >= '2026-12-13' && iso <= '2027-01-15') {
+        // PHASE 1: Learn & Core Brush-Up (34 days)
+        const mCh = mathSeq[Math.floor(dayIndex / 2) % mathSeq.length];
+        const isMathTheoryDay = dayIndex % 2 === 0;
+        const sCh = sciSeq[Math.floor(dayIndex / 2) % sciSeq.length];
+        const isSciTheoryDay = dayIndex % 2 === 0;
+        const sstCh = sstSeq[dayIndex % sstSeq.length];
+        const langPick = dayIndex % 2 === 0 ? engSeq[dayIndex % engSeq.length] : hinSeq[dayIndex % hinSeq.length];
+
+        if (isSaturday) {
+          return {
+            phase: 'Phase 1: Learn & Brush-Up',
+            subtitle: 'Weekly Lighter Catch-Up Day — Clear Backlog & Flagged Difficult Topics',
+            isSunday, isSaturday, slots,
+            tasks: [
+              { subject: 'math', title: `Catch-Up Buffer: Difficult Maths Chapters / PYQ Set`, tag: 'Catch-Up' },
+              { subject: 'science', title: `Catch-Up Buffer: Difficult Science Chapters / Diagrams`, tag: 'Catch-Up' },
+              { subject: sstCh.subject, title: `${sstCh.name} — Key Points & Map Recall`, tag: sstCh.rt3 ? 'Light RT-III' : 'Core Learn' },
+              { subject: langPick.subject, title: `${langPick.name} — Reading & Format Practice`, tag: 'Light' },
+              { subject: 'math', title: `Weekly Mistake Log & Formula Sheet Review`, tag: 'Review' }
+            ]
+          };
+        }
+
+        const tasks = [
+          {
+            subject: 'math',
+            title: isMathTheoryDay ? `${mCh.name} — 1-Day Theory, Theorems & Formula Sheet` : `${mCh.name} — Pure Numericals, NCERT & PYQ Solving`,
+            tag: isMathTheoryDay ? '1-Day Theory' : 'Numericals'
+          },
+          {
+            subject: 'math',
+            title: `${mCh.name} — Timed Problem Set (${mCh.rt3 ? 'Lighter RT-III Brush-Up' : 'Deep Practice'})`,
+            tag: mCh.rt3 ? 'Light RT-III' : 'Practice'
+          },
+          {
+            subject: 'science',
+            title: sCh.calcHeavy
+              ? (isSciTheoryDay ? `${sCh.name} — 1-Day Concept & Formula Recap` : `${sCh.name} — Physics Numericals & Ray/Circuit Diagrams`)
+              : `${sCh.name} — ${sCh.rt3 ? 'Lighter RT-III Brush-Up' : 'NCERT Line-by-Line + Questions'}`,
+            tag: sCh.calcHeavy ? (isSciTheoryDay ? '1-Day Theory' : 'Numericals') : (sCh.rt3 ? 'Light RT-III' : 'Core Learn')
+          },
+          {
+            subject: 'sst',
+            title: `${sstCh.name} — ${sstCh.rt3 ? 'Lighter RT-III Bullet Recall' : 'Core Notes + 3/5-Mark Answers'}`,
+            tag: sstCh.rt3 ? 'Light RT-III' : 'Core Learn'
+          },
+          {
+            subject: langPick.subject,
+            title: `${langPick.name} (${langPick.rt3 ? 'Light RT-III' : 'Core Learn'})`,
+            tag: langPick.rt3 ? 'Light RT-III' : 'Core Learn'
+          }
+        ];
+
+        if (isSunday) {
+          tasks.push(
+            { subject: 'science', title: `Sunday Deep Practice: Science Exemplar & Case-Based Qs`, tag: 'Practice' },
+            { subject: 'math', title: `Sunday Mixed Drill: 20 Maths Competency MCQs + Weak Topics`, tag: 'Mixed Drill' }
+          );
+        }
+
+        return {
+          phase: 'Phase 1: Learn & Brush-Up',
+          subtitle: 'Restarting from Ch 1 (Non-RT3 prioritized; Maths/Physics limited to 1 theory day)',
+          isSunday, isSaturday, slots, tasks
+        };
+      }
+
+      if (iso >= '2027-01-16' && iso <= '2027-02-04') {
+        // PHASE 2: Revise & Weak-Topic Mastery (20 days)
+        const p2Idx = diffDays('2027-01-16', iso);
+        const mCh = mathSeq[p2Idx % mathSeq.length];
+        const sCh = sciSeq[p2Idx % sciSeq.length];
+        const sstCh = sstSeq[p2Idx % sstSeq.length];
+        const engCh = engSeq[p2Idx % engSeq.length];
+        const hinCh = hinSeq[p2Idx % hinSeq.length];
+
+        if (isSaturday) {
+          return {
+            phase: 'Phase 2: Revise & Weak Topics',
+            subtitle: 'Weekly Lighter Catch-Up Day — Weak Topics & Map/Grammar Polish',
+            isSunday, isSaturday, slots,
+            tasks: [
+              { subject: 'math', title: `Catch-Up: Re-solve Flagged Difficult Maths Questions`, tag: 'Weak Topic' },
+              { subject: 'science', title: `Catch-Up: Re-revise Flagged Difficult Science Topics`, tag: 'Weak Topic' },
+              { subject: 'sst', title: `SST Map Work Drill (History + Geography 5 Marks)`, tag: 'Map Skill' },
+              { subject: 'hindi', title: `Hindi–A: Rapid Grammar (वाक्य भेद, वाच्य, पद परिचय, अलंकार)`, tag: 'Revise' },
+              { subject: 'english', title: `Weekly Error Log & Light Reading`, tag: 'Catch-Up' }
+            ]
+          };
+        }
+
+        const tasks = [
+          { subject: 'math', title: `Revise: ${mCh.name} — Mixed PYQs & Standard Proofs`, tag: 'Revise' },
+          { subject: 'science', title: `Revise: ${sCh.name} — Numericals / Equations / Diagrams`, tag: 'Revise' },
+          { subject: 'sst', title: `Revise: ${sstCh.name} — 3-Mark & 5-Mark Points`, tag: 'Revise' },
+          { subject: p2Idx % 2 === 0 ? 'english' : 'hindi', title: p2Idx % 2 === 0 ? `Revise: ${engCh.name}` : `Revise: ${hinCh.name}`, tag: 'Revise' },
+          { subject: 'math', title: `Rapid 15-Question Maths Speed & Accuracy Set`, tag: 'Practice' }
+        ];
+
+        if (isSunday) {
+          tasks.push(
+            { subject: 'science', title: `Sunday Sectional Test: Science 40-Mark Timed Paper`, tag: 'Sectional Test' },
+            { subject: 'sst', title: `Sunday Map & Competency Case-Study Drill`, tag: 'Map Skill' }
+          );
+        }
+
+        return {
+          phase: 'Phase 2: Revise & Weak Topics',
+          subtitle: 'Second full pass across all 6 subjects + targeted weak-topic clearing',
+          isSunday, isSaturday, slots, tasks
+        };
+      }
+
+      // PHASE 3: Mock Tests (Feb 5 – Feb 15, 2027)
+      const p3Idx = diffDays('2027-02-05', iso);
+      const mockRotation = ['math', 'science', 'sst', 'english', 'hindi'];
+      const mockSub = mockRotation[p3Idx % mockRotation.length];
+
+      if (isSaturday) {
+        return {
+          phase: 'Phase 3: Mock Tests',
+          subtitle: 'Weekly Lighter Catch-Up Day — Fix Mock Paper Mistakes & Weak Topics',
+          isSunday, isSaturday, slots,
+          tasks: [
+            { subject: 'math', title: `Mock Error Analysis: Re-solve Wrong Maths Questions`, tag: 'Error Fix' },
+            { subject: 'science', title: `Mock Error Analysis: Fix Science Numericals & Equations`, tag: 'Error Fix' },
+            { subject: 'sst', title: `Light Revision: SST Map Points & Timelines`, tag: 'Map Skill' },
+            { subject: 'hindi', title: `Hindi Writing Formats Quick Check`, tag: 'Light' },
+            { subject: 'english', title: `Rest & Reset for Tomorrow's Full Mock`, tag: 'Catch-Up' }
+          ]
+        };
+      }
+
+      const tasks = [
+        { subject: mockSub, title: `Timed Full-Length CBSE Sample Paper (${SUBJECTS[mockSub].short})`, tag: 'Mock Test' },
+        { subject: mockSub, title: `Mock Paper Checking & Mistake Log Update`, tag: 'Error Fix' },
+        { subject: 'math', title: `Daily Maths Board Warm-up: 20 Mixed PYQs (1st Exam Feb 17!)`, tag: 'Priority' },
+        { subject: 'science', title: `Science Rapid Revision: Weak Chapters & Formulas`, tag: 'Revise' },
+        { subject: 'math', title: `Maths Theorem & Formula Flashcards`, tag: 'Quick Recall' }
+      ];
+
+      if (isSunday) {
+        tasks.push(
+          { subject: 'math', title: `Sunday Bonus: Full Maths 80-Mark Timed Mock (10:30 AM Simulation)`, tag: 'Mock Test' },
+          { subject: 'math', title: `Maths Mock Deep-Dive: Time Management & Presentation Check`, tag: 'Review' }
+        );
+      }
+
+      return {
+        phase: 'Phase 3: Mock Tests',
+        subtitle: 'Full-length CBSE sample papers + extra Maths readiness for Feb 17',
+        isSunday, isSaturday, slots, tasks
+      };
+    }
+
+    // =========================================================================
+    // 3. STATE & PERSISTENCE (localStorage with try/catch)
+    // =========================================================================
+    const STORAGE_KEY = 'cbse_c10_2027_study_state_v1';
+
+    function loadState() {
+      const defaults = {
+        chapters: {},     // { id: { status: 'not_started'|'learning'|'revised', difficult: false } }
+        dailyChecks: {},  // { 'YYYY-MM-DD': [bool, bool, ...] }
+        mocks: [],        // [{ id, subject, title, date, score, max }]
+        selectedDate: START_DATE
+      };
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaults;
+        const parsed = JSON.parse(raw);
+        return { ...defaults, ...parsed };
+      } catch (e) {
+        return defaults;
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        // Ignore storage quota / sandbox restrictions
+      }
+    }
+
+    let state = loadState();
+    let timelineMode = 'board';
+    let mockChartInstance = null;
+
+    // Clamp selectedDate to valid plan range
+    function getInitialDate() {
+      const todayISO = formatISO(new Date());
+      if (todayISO >= START_DATE && todayISO <= END_DATE) return todayISO;
+      return state.selectedDate && state.selectedDate >= START_DATE && state.selectedDate <= END_DATE
+        ? state.selectedDate
+        : START_DATE;
+    }
+    state.selectedDate = getInitialDate();
+
+    // =========================================================================
+    // 4. TOAST HELPER
+    // =========================================================================
+    function showToast(msg, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const colors = type === 'success'
+        ? 'bg-emerald-950/95 border-emerald-500/40 text-emerald-200'
+        : type === 'error'
+          ? 'bg-rose-950/95 border-rose-500/40 text-rose-200'
+          : 'bg-slate-900/95 border-sky-500/40 text-sky-200';
+      el.className = `pointer-events-auto px-3.5 py-2.5 rounded-xl border text-xs font-medium shadow-xl backdrop-blur ${colors} transition-opacity duration-300`;
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        setTimeout(() => el.remove(), 300);
+      }, 2600);
+    }
+
+    // =========================================================================
+    // 5. RENDERING FUNCTIONS
+    // =========================================================================
+    function getChapterState(id) {
+      return state.chapters[id] || { status: 'not_started', difficult: false };
+    }
+
+    function computeStreak() {
+      const checkedDates = Object.keys(state.dailyChecks)
+        .filter(d => (state.dailyChecks[d] || []).some(Boolean))
+        .sort();
+      if (checkedDates.length === 0) return 0;
+
+      // Count consecutive days ending at latest checked date
+      let streak = 1;
+      for (let i = checkedDates.length - 1; i > 0; i--) {
+        if (diffDays(checkedDates[i - 1], checkedDates[i]) === 1) {
+          streak++;
+        } else {
+          break;
+        }
+      }
+      return streak;
+    }
+
+    function renderTopStats() {
+      // 1. Live Countdown to First Board Exam (17 Feb 2027, 10:30 AM IST)
+      const target = new Date('2027-02-17T10:30:00+05:30').getTime();
+      const now = Date.now();
+      const diff = Math.max(0, target - now);
+      const days = Math.floor(diff / 86400000);
+      const hrs = Math.floor((diff % 86400000) / 3600000);
+      const mins = Math.floor((diff % 3600000) / 60000);
+      const secs = Math.floor((diff % 60000) / 1000);
+      document.getElementById('stat-countdown-days').textContent = days;
+      document.getElementById('stat-countdown-live').textContent =
+        diff > 0 ? `${hrs}h ${String(mins).padStart(2, '0')}m ${String(secs).padStart(2, '0')}s to 17 Feb 2027` : 'Board Exams Underway!';
+
+      // 2. Overall Syllabus Completed (%)
+      const total = CHAPTERS.length;
+      let revised = 0;
+      let learning = 0;
+      CHAPTERS.forEach(c => {
+        const st = getChapterState(c.id).status;
+        if (st === 'revised') revised++;
+        else if (st === 'learning') learning++;
+      });
+      // Weighted: revised = 1.0, learning = 0.4
+      const pct = total > 0 ? Math.round(((revised + learning * 0.4) / total) * 100) : 0;
+      document.getElementById('stat-syllabus-pct').textContent = `${pct}%`;
+      document.getElementById('stat-syllabus-counts').textContent = `${revised} / ${total} revised`;
+      document.getElementById('stat-syllabus-bar').style.width = `${pct}%`;
+
+      // 3. Next Exam (checks RT-III first if in Dec 2-12, else Board Exams)
+      const refDate = state.selectedDate;
+      const allExams = [...RT3_EXAMS, ...BOARD_EXAMS].sort((a, b) => a.date.localeCompare(b.date));
+      const nextExam = allExams.find(e => e.date >= refDate) || BOARD_EXAMS[BOARD_EXAMS.length - 1];
+      const daysAway = diffDays(refDate, nextExam.date);
+      document.getElementById('stat-next-exam-name').textContent = nextExam.title;
+      document.getElementById('stat-next-exam-date').textContent =
+        `${formatHuman(nextExam.date)} • ${daysAway === 0 ? 'TODAY' : `in ${daysAway} day${daysAway === 1 ? '' : 's'}`}`;
+
+      // 4. Current Study Streak & Today Blocks
+      const streak = computeStreak();
+      document.getElementById('stat-streak-days').textContent = streak;
+      const plan = getPlanForDate(state.selectedDate);
+      const checks = state.dailyChecks[state.selectedDate] || [];
+      const doneCount = plan.tasks.filter((_, i) => Boolean(checks[i])).length;
+      document.getElementById('stat-today-blocks').textContent = `${doneCount} / ${plan.tasks.length} blocks checked on ${state.selectedDate.slice(5)}`;
+    }
+
+    function renderTimeline() {
+      const strip = document.getElementById('exam-timeline-strip');
+      const list = timelineMode === 'board' ? BOARD_EXAMS : RT3_EXAMS;
+      const refDate = state.selectedDate;
+      const nextExam = list.find(e => e.date >= refDate);
+
+      strip.innerHTML = list.map((ex, idx) => {
+        const sub = SUBJECTS[ex.subject];
+        const isNext = nextExam && nextExam.id === ex.id;
+        const isPast = ex.date < refDate;
+        const daysAway = diffDays(refDate, ex.date);
+
+        let gapBadge = '';
+        if (idx > 0) {
+          const prevDate = list[idx - 1].date;
+          const gap = diffDays(prevDate, ex.date) - 1;
+          if (gap > 0) {
+            gapBadge = `<div class="flex flex-col items-center justify-center px-1 shrink-0 text-[10px] text-slate-400">
+              <span class="px-2 py-0.5 rounded-full bg-slate-800/90 border border-slate-700 font-semibold text-sky-300">${gap}d gap</span>
+              <span class="mt-1 text-[9px] text-slate-500">1 rev day</span>
+            </div>`;
+          }
+        }
+
+        return `${gapBadge}
+          <div class="min-w-[185px] flex-1 rounded-xl p-3 border transition ${
+            isNext
+              ? 'bg-slate-800/90 border-sky-400 shadow-lg shadow-sky-500/10'
+              : isPast
+                ? 'bg-card/40 border-borderdark opacity-60'
+                : 'bg-card border-borderdark'
+          }">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-bold uppercase tracking-wider" style="color:${sub.hex}">${sub.short}</span>
+              ${isNext ? '<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-sky-500 text-slate-950">NEXT</span>' : ''}
+            </div>
+            <p class="text-xs font-semibold text-white mt-1 truncate">${ex.title}</p>
+            <p class="text-[11px] text-slate-300 mt-0.5">${formatHuman(ex.date)}</p>
+            <p class="text-[10px] text-slate-400 mt-1">${ex.gapNote} • ${daysAway >= 0 ? (daysAway === 0 ? 'Today' : `${daysAway}d left`) : 'Done'}</p>
+          </div>`;
+      }).join('');
+    }
+
+    function renderDailyPlan() {
+      const iso = state.selectedDate;
+      const plan = getPlanForDate(iso);
+      document.getElementById('date-picker').value = iso;
+      document.getElementById('phase-pill').textContent = plan.phase;
+      document.getElementById('day-type-badge').textContent = plan.isSunday
+        ? 'Sunday Holiday • 6h (7 × 50m)'
+        : plan.isSaturday
+          ? 'Saturday Catch-Up • 4h (5 × 48m)'
+          : 'School Day • 4h (5 × 48m)';
+      document.getElementById('day-focus-subtitle').textContent = `${formatHuman(iso)} — ${plan.subtitle}`;
+      document.getElementById('sleep-target-text').innerHTML = plan.isSunday
+        ? '<span class="w-2 h-2 rounded-full bg-indigo-400"></span>Sleep Target: 10:15 PM – 6:15 AM (8 hrs)'
+        : '<span class="w-2 h-2 rounded-full bg-indigo-400"></span>Sleep Target: 10:15 PM – 6:00 AM (7h 45m)';
+
+      const checks = state.dailyChecks[iso] || [];
+      const container = document.getElementById('daily-blocks-list');
+      let doneCount = 0;
+
+      container.innerHTML = plan.tasks.map((task, idx) => {
+        const slot = plan.slots[idx] || { time: 'Flex Block', dur: '48m', breakAfter: 'Break' };
+        const sub = SUBJECTS[task.subject];
+        const checked = Boolean(checks[idx]);
+        if (checked) doneCount++;
+
+        return `
+          <label class="flex items-start gap-3 p-3 rounded-xl border transition cursor-pointer select-none ${
+            checked
+              ? 'bg-emerald-950/20 border-emerald-500/30 opacity-80'
+              : 'bg-card/85 hover:bg-card border-borderdark'
+          }">
+            <input type="checkbox" data-block-idx="${idx}" ${checked ? 'checked' : ''}
+              class="mt-1 w-4 h-4 rounded border-slate-600 bg-slate-900 text-emerald-500 focus:ring-0 focus:ring-offset-0 cursor-pointer" />
+            <div class="flex-1 min-w-0">
+              <div class="flex flex-wrap items-center justify-between gap-1.5">
+                <div class="flex items-center gap-2">
+                  <span class="text-[11px] font-mono text-slate-400">${slot.time}</span>
+                  <span class="px-1.5 py-0.5 rounded text-[10px] font-semibold" style="background:${sub.hex}22; color:${sub.hex}">${sub.short}</span>
+                  <span class="px-1.5 py-0.5 rounded text-[10px] font-medium bg-slate-800 text-slate-300 border border-slate-700">${task.tag}</span>
+                </div>
+                <span class="text-[10px] text-slate-500">${slot.dur}</span>
+              </div>
+              <p class="text-xs sm:text-sm font-medium mt-1 ${checked ? 'line-through text-slate-400' : 'text-slate-100'}">${task.title}</p>
+              <p class="text-[10px] text-slate-500 mt-0.5">↳ ${slot.breakAfter}</p>
+            </div>
+          </label>`;
+      }).join('');
+
+      document.getElementById('day-completion-badge').textContent = `${doneCount} / ${plan.tasks.length} completed`;
+
+      container.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+        cb.addEventListener('change', (e) => {
+          const i = Number(e.target.dataset.blockIdx);
+          if (!state.dailyChecks[iso]) state.dailyChecks[iso] = [];
+          state.dailyChecks[iso][i] = e.target.checked;
+          saveState();
+          renderDailyPlan();
+          renderTopStats();
+        });
+      });
+    }
+
+    function renderSubjectRings() {
+      const grid = document.getElementById('subject-rings-grid');
+      const r = 24;
+      const circ = 2 * Math.PI * r;
+
+      grid.innerHTML = Object.values(SUBJECTS).map(sub => {
+        const subCh = CHAPTERS.filter(c => c.subject === sub.id);
+        const total = subCh.length;
+        const revised = subCh.filter(c => getChapterState(c.id).status === 'revised').length;
+        const pct = total > 0 ? Math.round((revised / total) * 100) : 0;
+        const offset = circ - (pct / 100) * circ;
+
+        return `
+          <div class="bg-card border border-borderdark rounded-xl p-3 flex items-center gap-3">
+            <div class="relative w-14 h-14 shrink-0">
+              <svg class="w-14 h-14 -rotate-90" viewBox="0 0 60 60">
+                <circle cx="30" cy="30" r="${r}" stroke="#1e293b" stroke-width="5.5" fill="none" />
+                <circle cx="30" cy="30" r="${r}" stroke="${sub.hex}" stroke-width="5.5" fill="none"
+                  stroke-linecap="round" stroke-dasharray="${circ}" stroke-dashoffset="${offset}" class="transition-all duration-300" />
+              </svg>
+              <span class="absolute inset-0 flex items-center justify-center text-[11px] font-bold text-white">${pct}%</span>
+            </div>
+            <div class="min-w-0">
+              <p class="text-xs font-bold text-white truncate">${sub.short}</p>
+              <p class="text-[11px] text-slate-400 mt-0.5">${revised} / ${total} ch.</p>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    function renderChapterTracker() {
+      const subFilter = document.getElementById('filter-subject').value;
+      const tagFilter = document.getElementById('filter-tag').value;
+      const list = document.getElementById('chapter-list');
+
+      const filtered = CHAPTERS.filter(c => {
+        if (subFilter !== 'all' && c.subject !== subFilter) return false;
+        const st = getChapterState(c.id);
+        if (tagFilter === 'rt3' && !c.rt3) return false;
+        if (tagFilter === 'non-rt3' && c.rt3) return false;
+        if (tagFilter === 'difficult' && !st.difficult) return false;
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        list.innerHTML = `<div class="text-center py-8 text-xs text-slate-500">No chapters match this filter.</div>`;
+        return;
+      }
+
+      const statusMeta = {
+        not_started: { label: 'Not Started', cls: 'bg-slate-800 text-slate-300 border-slate-700' },
+        learning: { label: 'Learning', cls: 'bg-amber-500/15 text-amber-300 border-amber-500/30' },
+        revised: { label: 'Revised', cls: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30' }
+      };
+
+      list.innerHTML = filtered.map(c => {
+        const sub = SUBJECTS[c.subject];
+        const st = getChapterState(c.id);
+        const sm = statusMeta[st.status];
+
+        return `
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-2.5 rounded-xl bg-card/80 border border-borderdark">
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="px-1.5 py-0.5 rounded text-[10px] font-bold" style="background:${sub.hex}22; color:${sub.hex}">${sub.short}</span>
+                ${c.rt3 ? '<span class="px-1.5 py-0.5 rounded text-[10px] font-medium bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">RT-III</span>' : ''}
+                ${c.calcHeavy ? '<span class="px-1.5 py-0.5 rounded text-[10px] font-medium bg-sky-500/10 text-sky-300">1-Day Theory</span>' : ''}
+              </div>
+              <p class="text-xs font-medium text-slate-100 mt-1">${c.name}</p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button type="button" data-diff-id="${c.id}" class="px-2 py-1 rounded-lg text-[11px] font-semibold border transition ${
+                st.difficult
+                  ? 'bg-rose-500/20 text-rose-300 border-rose-500/40'
+                  : 'bg-slate-900 text-slate-400 border-slate-700 hover:text-rose-300'
+              }">${st.difficult ? '⚠ Difficult' : 'Flag Difficult'}</button>
+              <button type="button" data-status-id="${c.id}" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition min-w-[92px] ${sm.cls}">
+                ${sm.label}
+              </button>
+            </div>
+          </div>`;
+      }).join('');
+
+      list.querySelectorAll('[data-status-id]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.statusId;
+          const cur = getChapterState(id);
+          const order = ['not_started', 'learning', 'revised'];
+          const next = order[(order.indexOf(cur.status) + 1) % order.length];
+          state.chapters[id] = { ...cur, status: next };
+          saveState();
+          renderAll();
+        });
+      });
+
+      list.querySelectorAll('[data-diff-id]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.diffId;
+          const cur = getChapterState(id);
+          state.chapters[id] = { ...cur, difficult: !cur.difficult };
+          saveState();
+          renderAll();
+        });
+      });
+    }
+
+    function renderWeakTopics() {
+      const weak = CHAPTERS.filter(c => getChapterState(c.id).difficult);
+      document.getElementById('weak-count-badge').textContent = weak.length;
+      const box = document.getElementById('weak-topics-list');
+
+      if (weak.length === 0) {
+        box.innerHTML = `<div class="text-xs text-slate-500 bg-card/50 border border-dashed border-borderdark rounded-xl p-4 text-center">No difficult chapters flagged yet. Click "Flag Difficult" on any chapter below to track it here.</div>`;
+        return;
+      }
+
+      box.innerHTML = weak.map(c => {
+        const sub = SUBJECTS[c.subject];
+        const st = getChapterState(c.id);
+        return `
+          <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-rose-950/20 border border-rose-500/25">
+            <div class="min-w-0">
+              <span class="text-[10px] font-bold uppercase" style="color:${sub.hex}">${sub.short}</span>
+              <p class="text-xs font-medium text-slate-100 truncate">${c.name}</p>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              ${st.status !== 'revised' ? `<button type="button" data-weak-rev="${c.id}" class="px-2 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 text-[10px] font-semibold hover:bg-emerald-500/30">Mark Revised</button>` : ''}
+              <button type="button" data-weak-clear="${c.id}" class="px-2 py-1 rounded-lg bg-slate-800 text-slate-300 text-[10px] hover:text-white">Clear</button>
+            </div>
+          </div>`;
+      }).join('');
+
+      box.querySelectorAll('[data-weak-rev]').forEach(b => {
+        b.addEventListener('click', () => {
+          const id = b.dataset.weakRev;
+          const cur = getChapterState(id);
+          state.chapters[id] = { ...cur, status: 'revised' };
+          saveState();
+          renderAll();
+          showToast('Chapter marked Revised!', 'success');
+        });
+      });
+
+      box.querySelectorAll('[data-weak-clear]').forEach(b => {
+        b.addEventListener('click', () => {
+          const id = b.dataset.weakClear;
+          const cur = getChapterState(id);
+          state.chapters[id] = { ...cur, difficult: false };
+          saveState();
+          renderAll();
+        });
+      });
+    }
+
+    function renderMockTracker() {
+      const sorted = [...state.mocks].sort((a, b) => a.date.localeCompare(b.date));
+      const emptyEl = document.getElementById('mock-chart-empty');
+      emptyEl.style.display = sorted.length === 0 ? 'flex' : 'none';
+
+      const labels = sorted.map(m => `${m.title} (${SUBJECTS[m.subject].short})`);
+      const dataPct = sorted.map(m => Math.round((m.score / m.max) * 100));
+
+      const ctx = document.getElementById('mock-chart').getContext('2d');
+      if (mockChartInstance) mockChartInstance.destroy();
+
+      if (typeof Chart !== 'undefined') {
+        mockChartInstance = new Chart(ctx, {
+          type: 'line',
+          data: {
+            labels,
+            datasets: [{
+              label: 'Score %',
+              data: dataPct,
+              borderColor: '#38bdf8',
+              backgroundColor: 'rgba(56, 189, 248, 0.15)',
+              fill: true,
+              tension: 0.3,
+              pointRadius: 4,
+              pointBackgroundColor: '#38bdf8'
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+              y: { min: 0, max: 100, grid: { color: '#1e293b' }, ticks: { color: '#94a3b8', font: { size: 10 }, callback: v => v + '%' } },
+              x: { grid: { display: false }, ticks: { color: '#94a3b8', font: { size: 10 }, maxRotation: 25 } }
+            },
+            plugins: {
+              legend: { display: false }
+            }
+          }
+        });
+      }
+
+      const hist = document.getElementById('mock-history-list');
+      if (sorted.length === 0) {
+        hist.innerHTML = '';
+        return;
+      }
+      hist.innerHTML = [...sorted].reverse().map(m => {
+        const sub = SUBJECTS[m.subject];
+        const pct = Math.round((m.score / m.max) * 100);
+        return `
+          <div class="flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl bg-card/80 border border-borderdark text-xs">
+            <div class="min-w-0">
+              <span class="font-bold mr-1.5" style="color:${sub.hex}">${sub.short}</span>
+              <span class="text-slate-200 font-medium">${m.title}</span>
+              <span class="text-slate-500 text-[10px] ml-1.5">${m.date}</span>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <span class="font-bold text-emerald-300">${m.score}/${m.max} (${pct}%)</span>
+              <button type="button" data-del-mock="${m.id}" class="text-slate-500 hover:text-rose-400" title="Remove">✕</button>
+            </div>
+          </div>`;
+      }).join('');
+
+      hist.querySelectorAll('[data-del-mock]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.mocks = state.mocks.filter(m => m.id !== btn.dataset.delMock);
+          saveState();
+          renderMockTracker();
+        });
+      });
+    }
+
+    function buildPrintSheet() {
+      const start = state.selectedDate;
+      const rows = [];
+      for (let i = 0; i < 7; i++) {
+        const d = addDays(start, i);
+        if (d > END_DATE) break;
+        const plan = getPlanForDate(d);
+        const taskList = plan.tasks.map((t, idx) => `<div><strong>${plan.slots[idx]?.time || ''}:</strong> [${SUBJECTS[t.subject].short}] ${t.title}</div>`).join('');
+        rows.push(`<tr>
+          <td style="width:18%"><strong>${formatHuman(d)}</strong><br><small>${plan.isSunday ? '6h (7×50m)' : '4h (5×48m)'}</small></td>
+          <td style="width:18%">${plan.phase}</td>
+          <td>${taskList}</td>
+        </tr>`);
+      }
+
+      const examRows = BOARD_EXAMS.map(e => `<tr><td>${e.title}</td><td>${formatHuman(e.date)}</td><td>${e.time}</td><td>${e.gapNote}</td></tr>`).join('');
+
+      document.getElementById('print-sheet').innerHTML = `
+        <div class="print-section">
+          <h2 style="margin:0; font-size:16px;">CBSE Class 10 Board Exam 2027 — Weekly A4 Study Timetable</h2>
+          <p style="margin:4px 0 0; color:#475569;">4 hrs/school day (5 × 48m blocks) • 6 hrs/Sunday (7 × 50m blocks) • 7.5–8 hrs sleep (10:15 PM – 6:00 AM)</p>
+        </div>
+        <div class="print-section">
+          <h3 style="margin:0 0 4px; font-size:13px;">7-Day Study Schedule (Starting ${formatHuman(start)})</h3>
+          <table class="print-table">
+            <thead><tr><th>Date &amp; Load</th><th>Phase</th><th>Study Blocks (45–50 min + Breaks)</th></tr></thead>
+            <tbody>${rows.join('')}</tbody>
+          </table>
+        </div>
+        <div class="print-section">
+          <h3 style="margin:0 0 4px; font-size:13px;">Official CBSE Class 10 Board Exam Dates (2027)</h3>
+          <table class="print-table">
+            <thead><tr><th>Subject</th><th>Date</th><th>Timing</th><th>Gap-Day Allocation</th></tr></thead>
+            <tbody>${examRows}</tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function renderAll() {
+      renderTopStats();
+      renderTimeline();
+      renderDailyPlan();
+      renderSubjectRings();
+      renderChapterTracker();
+      renderWeakTopics();
+      renderMockTracker();
+    }
+
+    // =========================================================================
+    // 6. EVENT LISTENERS
+    // =========================================================================
+    document.getElementById('date-picker').addEventListener('change', (e) => {
+      const val = e.target.value;
+      if (val >= START_DATE && val <= END_DATE) {
+        state.selectedDate = val;
+        saveState();
+        renderDailyPlan();
+        renderTimeline();
+        renderTopStats();
+      }
+    });
+
+    document.getElementById('btn-prev-day').addEventListener('click', () => {
+      const prev = addDays(state.selectedDate, -1);
+      if (prev >= START_DATE) {
+        state.selectedDate = prev;
+        saveState();
+        renderDailyPlan();
+        renderTimeline();
+        renderTopStats();
+      }
+    });
+
+    document.getElementById('btn-next-day').addEventListener('click', () => {
+      const next = addDays(state.selectedDate, 1);
+      if (next <= END_DATE) {
+        state.selectedDate = next;
+        saveState();
+        renderDailyPlan();
+        renderTimeline();
+        renderTopStats();
+      }
+    });
+
+    document.getElementById('btn-today').addEventListener('click', () => {
+      const todayISO = formatISO(new Date());
+      state.selectedDate = (todayISO >= START_DATE && todayISO <= END_DATE) ? todayISO : START_DATE;
+      saveState();
+      renderDailyPlan();
+      renderTimeline();
+      renderTopStats();
+    });
+
+    document.getElementById('timeline-tab-board').addEventListener('click', () => {
+      timelineMode = 'board';
+      document.getElementById('timeline-tab-board').className = 'px-3 py-1 rounded-lg text-xs font-semibold bg-sky-500 text-slate-950 transition';
+      document.getElementById('timeline-tab-rt3').className = 'px-3 py-1 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition';
+      renderTimeline();
+    });
+
+    document.getElementById('timeline-tab-rt3').addEventListener('click', () => {
+      timelineMode = 'rt3';
+      document.getElementById('timeline-tab-rt3').className = 'px-3 py-1 rounded-lg text-xs font-semibold bg-sky-500 text-slate-950 transition';
+      document.getElementById('timeline-tab-board').className = 'px-3 py-1 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition';
+      renderTimeline();
+    });
+
+    document.getElementById('filter-subject').addEventListener('change', renderChapterTracker);
+    document.getElementById('filter-tag').addEventListener('change', renderChapterTracker);
+
+    document.getElementById('mock-date').value = state.selectedDate;
+    document.getElementById('mock-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const subject = document.getElementById('mock-subject').value;
+      const title = document.getElementById('mock-title').value.trim();
+      const date = document.getElementById('mock-date').value;
+      const score = parseFloat(document.getElementById('mock-score').value);
+      const max = parseFloat(document.getElementById('mock-max').value);
+      if (!title || isNaN(score) || isNaN(max) || max <= 0 || score > max) {
+        showToast('Please enter valid score and max marks.', 'error');
+        return;
+      }
+      state.mocks.push({ id: 'mk_' + Date.now(), subject, title, date, score, max });
+      saveState();
+      document.getElementById('mock-title').value = '';
+      document.getElementById('mock-score').value = '';
+      renderMockTracker();
+      showToast('Mock score added!', 'success');
+    });
+
+    // Print A4 Plan
+    document.getElementById('btn-print-plan').addEventListener('click', () => {
+      buildPrintSheet();
+      window.print();
+    });
+
+    // GitHub Pages & Backup Modal
+    const modal = document.getElementById('github-modal');
+    document.getElementById('btn-github-guide').addEventListener('click', () => {
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    });
+    document.getElementById('btn-close-modal').addEventListener('click', () => {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    });
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    });
+
+    document.getElementById('btn-export-json').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `cbse-class10-progress-${formatISO(new Date())}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Progress exported as JSON!', 'success');
+    });
+
+    document.getElementById('input-import-json').addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (parsed && typeof parsed === 'object') {
+            state = { ...state, ...parsed };
+            saveState();
+            renderAll();
+            showToast('Progress imported successfully!', 'success');
+          }
+        } catch (err) {
+          showToast('Invalid JSON backup file.', 'error');
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    const resetBox = document.getElementById('reset-confirm-box');
+    document.getElementById('btn-reset-progress').addEventListener('click', () => {
+      resetBox.classList.remove('hidden');
+      resetBox.classList.add('flex');
+    });
+    document.getElementById('btn-cancel-reset').addEventListener('click', () => {
+      resetBox.classList.add('hidden');
+      resetBox.classList.remove('flex');
+    });
+    document.getElementById('btn-confirm-reset').addEventListener('click', () => {
+      state = { chapters: {}, dailyChecks: {}, mocks: [], selectedDate: START_DATE };
+      saveState();
+      resetBox.classList.add('hidden');
+      resetBox.classList.remove('flex');
+      renderAll();
+      showToast('All study progress reset.', 'info');
+    });
+
+    // Live countdown ticker
+    setInterval(() => {
+      const target = new Date('2027-02-17T10:30:00+05:30').getTime();
+      const diff = Math.max(0, target - Date.now());
+      const days = Math.floor(diff / 86400000);
+      const hrs = Math.floor((diff % 86400000) / 3600000);
+      const mins = Math.floor((diff % 3600000) / 60000);
+      const secs = Math.floor((diff % 60000) / 1000);
+      const dEl = document.getElementById('stat-countdown-days');
+      const lEl = document.getElementById('stat-countdown-live');
+      if (dEl) dEl.textContent = days;
+      if (lEl) lEl.textContent = diff > 0 ? `${hrs}h ${String(mins).padStart(2, '0')}m ${String(secs).padStart(2, '0')}s to 17 Feb 2027` : 'Board Exams Underway!';
+    }, 1000);
+
+    // Initial Render
+    renderAll();
+  </script>
+</body>
+</html>
